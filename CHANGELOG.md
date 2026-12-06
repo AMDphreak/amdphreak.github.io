@@ -8,10 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Catalog**: Open Shell Org is [FreeCLI](https://github.com/FreeCLI). Plus Shell (`plush`) replaces `open-shell`. The docs site, opensh.org, and the old GitHub Pages repo stay listed there and still link to [openshellorg](https://github.com/openshellorg).
+- **Catalog**: the repository list is synced again, so newer repositories on existing organizations are included. Moved repositories use their current URLs, including `devcentr` to `vibrato`, `voter-intel` to `vote-primer`, and `orbris` to `nocturne`.
+- **Resume**: selected project links follow the repositories that moved to Desktop Tooling and Dev-Centr.
 - **Home**: clicking Home while already there shakes the link and stays on the page. Reduced motion ignores that click. From any other page, Home still navigates.
 - **Home**: the background stone's center is the vertical center of the hero, starting 8% of the stone above that line, so on a phone it sits in the hero. The downward drift covers that 8% over the full scroll. The fade is unchanged.
 - **Grain**: one scrolling tile on the body, above the Software and Photography colors and under the type and pictures. Those sections are flat color. They do not paint their own tile. Light strength is in the light tile's alpha, so the layer is drawn at full opacity in both themes.
 - **Pages**: the background stone sits above the Software and Photography colors and under the grain, so the rune shows through those sections. It fades from 20% opacity to nothing over the first 90rem of scroll, which is after Photography. Reduced motion keeps the stone still at 20% opacity.
+
+### Added
+
+- **Catalog**: Desktop Tooling repositories, plus Connectome Filesystem, Nonprofit Resources, PolyglotScan, RepoLab, and userdata.cloud.
 
 ## [0.6.0] - 2026-11-18
 

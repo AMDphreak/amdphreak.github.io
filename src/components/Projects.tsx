@@ -89,14 +89,14 @@ const publicProjects: ProjectProps[] = [
     name: "multimux",
     description: "Lightweight, elegant, and cross-platform desktop audio mixdown suite. Allows screen-recorders and video-editors to visually mix down multiple discrete audio tracks into a single master track with instant, lossless container-level video passthrough.",
     url: "https://ryanjohnson.dev/multimux/",
-    repoUrl: "https://github.com/AMDphreak/multimux",
+    repoUrl: "https://github.com/Desktop-Tooling/multimux",
     platform: "github",
     technologies: ["SolidJS", "Electron", "TypeScript"],
   },
   {
     name: "Equivalence Engine",
     description: "High-performance D-based transformation engine for modular codebase adaptation and version evolution. Standardizes cross-repository dependency management.",
-    repoUrl: "https://github.com/AMDphreak/equivalence-engine",
+    repoUrl: "https://github.com/dev-centr/equivalence-engine",
     platform: "github",
     technologies: ["Dlang", "VCS", "CLI"],
   },
@@ -117,7 +117,7 @@ const publicProjects: ProjectProps[] = [
   {
     name: "Windows Theme Autochanger",
     description: "Automatic Windows theme switcher based on time of day",
-    url: "https://github.com/AMDphreak/Windows-Theme-Autochanger",
+    url: "https://github.com/Desktop-Tooling/Windows-Theme-Autochanger",
     platform: "github",
   },
   {
@@ -134,7 +134,7 @@ const privateProjects: ProjectProps[] = [
     description: "Food Truck Nerdz Next.js Web App with Convex DB backend.",
     technologies: ["Next.js", "Vercel", "Convex"],
     url: "https://www.foodtrucknerdz.com",
-    repoUrl: "https://github.com/foodtrucknerdz",
+    repoUrl: "https://github.com/FoodTruckNerdz",
     docsUrl: "https://docs.foodtrucknerdz.com",
     type: "private",
   },
@@ -154,7 +154,7 @@ const workInProgress: ProjectProps[] = [
     name: "Desktop Assistant AI",
     description: "AI-powered desktop assistant for productivity and automation.",
     technologies: ["AI", "Desktop Application"],
-    repoUrl: "https://github.com/AMDphreak/Desktop-Assistant-AI",
+    repoUrl: "https://github.com/Desktop-Tooling/Desktop-Assistant-AI",
     type: "hiatus",
   },
 ];

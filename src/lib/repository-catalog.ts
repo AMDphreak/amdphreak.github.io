@@ -31,6 +31,16 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Developer environment configuration, tooling, and documentation.",
     "repositories": [
       {
+        "name": "docs",
+        "description": "Dev-Centr documentation hub. Antora site aggregating dev-centr projects.",
+        "url": "https://github.com/dev-centr/docs",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T07:24:44Z"
+      },
+      {
         "name": "devcentr.org",
         "description": "Organization landing page for Dev-Centr",
         "url": "https://github.com/dev-centr/devcentr.org",
@@ -38,7 +48,374 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "dev-centr",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-16T22:05:30Z"
+        "pushedAt": "2026-12-06T05:51:19Z"
+      },
+      {
+        "name": "general-knowledge",
+        "description": "General developer knowledge: Diátaxis-organized reference, how-tos, and explanations",
+        "url": "https://github.com/dev-centr/general-knowledge",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T05:51:17Z"
+      },
+      {
+        "name": "rundock",
+        "description": "Rundock: one machine-wide dock for local dev servers, folder servers, GUI sessions, and CLI runs. Headless D engine, rundock:client library, CLI, and a Tauri desktop grid.",
+        "url": "https://github.com/dev-centr/rundock",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:41:39Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Forkable, harness-neutral agent rules library — user.md, harness.md, machine.md layers; 1-step assembly for local AI coding assistants.",
+        "url": "https://github.com/dev-centr/agent-rules",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T20:02:38Z"
+      },
+      {
+        "name": "harness",
+        "description": "Lightweight D agent harness with persisted actor graphs, Mixr routing, and a local desk UI",
+        "url": "https://github.com/dev-centr/harness",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T16:30:20Z"
+      },
+      {
+        "name": "agent-bus",
+        "description": "Release-keyed doors for a missing harness feature",
+        "url": "https://github.com/dev-centr/agent-bus",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T16:28:47Z"
+      },
+      {
+        "name": "cursor-session-sync",
+        "description": "Sign the Cursor CLI in from the desktop login on Windows.",
+        "url": "https://github.com/dev-centr/cursor-session-sync",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T14:53:49Z"
+      },
+      {
+        "name": "mermaid-svg-css-vars",
+        "description": "Post-process Mermaid SVG: theme colors to CSS vars with fallbacks + webCompatibility normalization",
+        "url": "https://github.com/dev-centr/mermaid-svg-css-vars",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T02:39:18Z"
+      },
+      {
+        "name": "themed-svg",
+        "description": "Semantic light/dark theming standard and structural transformer for web SVG diagrams.",
+        "url": "https://github.com/dev-centr/themed-svg",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T02:39:12Z"
+      },
+      {
+        "name": "uniconfig",
+        "description": "UniConfig Config Panel — schema-driven Control Panel for config files that never grew a settings UI.",
+        "url": "https://github.com/dev-centr/uniconfig",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T02:39:08Z"
+      },
+      {
+        "name": "plantuml-svg-css-vars",
+        "description": "Post-process PlantUML/Kroki SVG into Themed SVG (adaptive + host) with webCompatibility normalization",
+        "url": "https://github.com/dev-centr/plantuml-svg-css-vars",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T02:37:17Z"
+      },
+      {
+        "name": "themed-svg-studio",
+        "description": "Native editor for semantic SVG themes, bindings, previews, and exports.",
+        "url": "https://github.com/dev-centr/themed-svg-studio",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:38:22Z"
+      },
+      {
+        "name": "centrmark",
+        "description": "CentrMark is a new markup language designed to fix the problems with Markdown, MDX, and Asciidoc",
+        "url": "https://github.com/dev-centr/centrmark",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:38:17Z"
+      },
+      {
+        "name": "identity",
+        "description": "Publishers host an identity file so apps can pin one variant of a mark.",
+        "url": "https://github.com/dev-centr/identity",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-03T12:08:33Z"
+      },
+      {
+        "name": "fixnow-dev",
+        "url": "https://github.com/dev-centr/fixnow-dev",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-02T13:45:01Z"
+      },
+      {
+        "name": "switchyard",
+        "description": "Windows file-association switchyard: snapshot, icon lock, route intelligence",
+        "url": "https://github.com/dev-centr/switchyard",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T22:38:55Z"
+      },
+      {
+        "name": "vibrato",
+        "description": "DevCentr Vibrato — a Development Orchestration Suite for configuring dev machines and managing software projects",
+        "url": "https://github.com/dev-centr/vibrato",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T19:47:09Z"
+      },
+      {
+        "name": "visual-app-editor",
+        "description": "Offline desktop visual UI builder for Flutter apps: edits real Dart source, loads any widget toolkit.",
+        "url": "https://github.com/dev-centr/visual-app-editor",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T19:02:49Z"
+      },
+      {
+        "name": "pathman",
+        "description": "Windows PATH management CLI/GUI, live truncation diagnostics, and standalone Explorer PATH un-truncator",
+        "url": "https://github.com/dev-centr/pathman",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T18:36:44Z"
+      },
+      {
+        "name": "ibex-install-builder",
+        "description": "Cross-platform installer project host with plugins and in-place PATH",
+        "url": "https://github.com/dev-centr/ibex-install-builder",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T13:41:47Z"
+      },
+      {
+        "name": "devcentr.app",
+        "description": "Application homepage and marketing site for Dev-Centr",
+        "url": "https://github.com/dev-centr/devcentr.app",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T13:10:12Z"
+      },
+      {
+        "name": "kolmogorov-bench",
+        "description": "Empirical benchmark measuring how programming languages distribute approximate Kolmogorov complexity across coding challenges",
+        "url": "https://github.com/dev-centr/kolmogorov-bench",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T12:33:21Z"
+      },
+      {
+        "name": "envsafe",
+        "description": "Edit .env files safely from scripts and AI agents: values come from pipes, never argv or output.",
+        "url": "https://github.com/dev-centr/envsafe",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T08:17:16Z"
+      },
+      {
+        "name": "issues-browser",
+        "description": "Forge metadata backup: issues, PRs, discussions into central SQLite. CLI, GUI, daemon, tray.",
+        "url": "https://github.com/dev-centr/issues-browser",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T12:20:12Z"
+      },
+      {
+        "name": "install-coordinator",
+        "url": "https://github.com/dev-centr/install-coordinator",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T12:20:05Z"
+      },
+      {
+        "name": "view-check",
+        "description": "Check a view snapshot against a KDL profile ledger",
+        "url": "https://github.com/dev-centr/view-check",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T05:59:00Z"
+      },
+      {
+        "name": "platonic-protocol",
+        "description": "The Platonic protocol: structured platform self-identification and local/HTTP install capability negotiation",
+        "url": "https://github.com/dev-centr/platonic-protocol",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T01:42:31Z"
+      },
+      {
+        "name": "team-docs",
+        "description": "Member-only Antora site — team SOPs and internal runbooks (sister to docs.devcentr.org)",
+        "url": "https://github.com/dev-centr/team-docs",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-11-29T21:02:31Z"
+      },
+      {
+        "name": "ver",
+        "description": "Universal version-control interface — library, CLI, and Qt GUI",
+        "url": "https://github.com/dev-centr/ver",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:59Z"
+      },
+      {
+        "name": "scriptbook",
+        "description": "Scriptbook: play CentrMark .cmk script documents; sidecar run output (never rewrites the doc)",
+        "url": "https://github.com/dev-centr/scriptbook",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:48Z"
+      },
+      {
+        "name": "rules-manager",
+        "description": "Compose and watch agent-rules: D rulesd daemon + Electron tray UI",
+        "url": "https://github.com/dev-centr/rules-manager",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:45Z"
+      },
+      {
+        "name": "hive-watch",
+        "description": "Daily git remote fetch for CODE_ROOT hive; writes machine.md stamp and status JSON for agents",
+        "url": "https://github.com/dev-centr/hive-watch",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:38Z"
+      },
+      {
+        "name": "equivalence-engine",
+        "description": "DAG-based equivalence engine: shortest-path resolution across implementations, tool calls, and custom mappings via SDL rulesets.",
+        "url": "https://github.com/dev-centr/equivalence-engine",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:34Z"
+      },
+      {
+        "name": "binary-tailor",
+        "description": "Strip non-target headers from polyglot packs; one download, host-shaped binary",
+        "url": "https://github.com/dev-centr/binary-tailor",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:17Z"
+      },
+      {
+        "name": "agentic-email-integration",
+        "description": "Own-your-inbox Gmail integration: Himalaya poller + Cursor agents for drafts and CI",
+        "url": "https://github.com/dev-centr/agentic-email-integration",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:14Z"
+      },
+      {
+        "name": "private-docs-login",
+        "description": "OpenID Connect issuer for private documentation. One GitHub App and a GitLab group opt-in.",
+        "url": "https://github.com/dev-centr/private-docs-login",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-25T10:27:42Z"
+      },
+      {
+        "name": ".github",
+        "url": "https://github.com/dev-centr/.github",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:28Z"
+      },
+      {
+        "name": "asset-cache",
+        "description": "Shared pull-through cache for content-addressed blobs and provider catalog records.",
+        "url": "https://github.com/dev-centr/asset-cache",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-20T08:41:06Z"
       },
       {
         "name": "project-plans",
@@ -51,19 +428,9 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-16T22:05:30Z"
       },
       {
-        "name": "agentic-email-integration",
-        "description": "Own-your-inbox Gmail integration: Himalaya poller + Cursor agents for drafts and CI",
-        "url": "https://github.com/dev-centr/agentic-email-integration",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:46Z"
-      },
-      {
-        "name": "antigravity-auto-accept-commands",
+        "name": "antigravity-auto-accept",
         "description": "Cursor extension: status bar toggle to auto-accept Antigravity agent action requests",
-        "url": "https://github.com/dev-centr/antigravity-auto-accept-commands",
+        "url": "https://github.com/dev-centr/antigravity-auto-accept",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
@@ -121,48 +488,9 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:43Z"
       },
       {
-        "name": "fixnow-dev",
-        "url": "https://github.com/dev-centr/fixnow-dev",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:43Z"
-      },
-      {
-        "name": "ibex-install-builder",
-        "description": "Cross-platform installer project host with plugins and in-place PATH",
-        "url": "https://github.com/dev-centr/ibex-install-builder",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:43Z"
-      },
-      {
-        "name": "binary-tailor",
-        "description": "Strip non-target headers from polyglot packs; one download, host-shaped binary",
-        "url": "https://github.com/dev-centr/binary-tailor",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:41Z"
-      },
-      {
         "name": "business-bootstrap",
         "description": "Business bootstrap docs: email matrix, DMARC, org infra pattern",
         "url": "https://github.com/dev-centr/business-bootstrap",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:41Z"
-      },
-      {
-        "name": "general-knowledge",
-        "description": "General developer knowledge: Diátaxis-organized reference, how-tos, and explanations",
-        "url": "https://github.com/dev-centr/general-knowledge",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
@@ -180,36 +508,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:41Z"
       },
       {
-        "name": "issues-browser",
-        "description": "Forge metadata backup: issues, PRs, discussions into central SQLite. CLI, GUI, daemon, tray.",
-        "url": "https://github.com/dev-centr/issues-browser",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:41Z"
-      },
-      {
-        "name": "centrmark",
-        "description": "CentrMark is a new markup language designed to fix the problems with Markdown, MDX, and Asciidoc",
-        "url": "https://github.com/dev-centr/centrmark",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:40Z"
-      },
-      {
-        "name": "agent-bus",
-        "description": "Release-keyed doors for a missing harness feature",
-        "url": "https://github.com/dev-centr/agent-bus",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:39Z"
-      },
-      {
         "name": "libequivalence",
         "description": "D library: rule engine for the Equivalence Engine",
         "url": "https://github.com/dev-centr/libequivalence",
@@ -223,16 +521,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "name": "macho-memload",
         "description": "In-memory Mach-O / dyld loader (D BetterC) for polyglot and APE payloads",
         "url": "https://github.com/dev-centr/macho-memload",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:39Z"
-      },
-      {
-        "name": "mermaid-svg-css-vars",
-        "description": "Post-process Mermaid SVG: theme colors to CSS vars with fallbacks + webCompatibility normalization",
-        "url": "https://github.com/dev-centr/mermaid-svg-css-vars",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
@@ -290,16 +578,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:37Z"
       },
       {
-        "name": "plantuml-svg-css-vars",
-        "description": "Post-process PlantUML/Kroki SVG into Themed SVG (adaptive + host) with webCompatibility normalization",
-        "url": "https://github.com/dev-centr/plantuml-svg-css-vars",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:36Z"
-      },
-      {
         "name": "polyglot-debug",
         "description": "LLDB/GDB chord-scoring patches so APE is not claimed by the first MZ plugin",
         "url": "https://github.com/dev-centr/polyglot-debug",
@@ -310,79 +588,9 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:35Z"
       },
       {
-        "name": "devcentr",
-        "description": "A developer center app for configuring dev machines and managing software projects",
-        "url": "https://github.com/dev-centr/devcentr",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:34Z"
-      },
-      {
-        "name": "scriptbook",
-        "description": "Scriptbook: play CentrMark .cmk script documents; sidecar run output (never rewrites the doc)",
-        "url": "https://github.com/dev-centr/scriptbook",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:34Z"
-      },
-      {
-        "name": "switchyard",
-        "description": "Windows file-association switchyard: snapshot, icon lock, route intelligence",
-        "url": "https://github.com/dev-centr/switchyard",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:34Z"
-      },
-      {
-        "name": "devcentr.app",
-        "description": "Application homepage and marketing site for Dev-Centr",
-        "url": "https://github.com/dev-centr/devcentr.app",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:33Z"
-      },
-      {
-        "name": "docs",
-        "description": "Dev-Centr documentation hub. Antora site aggregating dev-centr projects.",
-        "url": "https://github.com/dev-centr/docs",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:32Z"
-      },
-      {
         "name": "templates",
         "description": "Template settings files for dev tools",
         "url": "https://github.com/dev-centr/templates",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:32Z"
-      },
-      {
-        "name": "themed-svg",
-        "description": "Semantic light/dark theming standard and structural transformer for web SVG diagrams.",
-        "url": "https://github.com/dev-centr/themed-svg",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:32Z"
-      },
-      {
-        "name": "themed-svg-studio",
-        "description": "Native editor for semantic SVG themes, bindings, previews, and exports.",
-        "url": "https://github.com/dev-centr/themed-svg-studio",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
@@ -399,29 +607,9 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:31Z"
       },
       {
-        "name": "equivalence-engine",
-        "description": "DAG-based equivalence engine: shortest-path resolution across implementations, tool calls, and custom mappings via SDL rulesets.",
-        "url": "https://github.com/dev-centr/equivalence-engine",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:30Z"
-      },
-      {
         "name": "toolchain-framework",
         "description": "Toolchain Framework (TCF): schemas and validators for Toolchain Control Plane compliance",
         "url": "https://github.com/dev-centr/toolchain-framework",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:30Z"
-      },
-      {
-        "name": "uniconfig",
-        "description": "UniConfig Config Panel — schema-driven Control Panel for config files that never grew a settings UI.",
-        "url": "https://github.com/dev-centr/uniconfig",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
@@ -449,16 +637,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:29Z"
       },
       {
-        "name": "view-check",
-        "description": "Check a view snapshot against a KDL profile ledger",
-        "url": "https://github.com/dev-centr/view-check",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:28Z"
-      },
-      {
         "name": "readme-template",
         "description": "Blank GitHub README layouts (Best-README adapted): linked badges, centered header, role-grouped Built With",
         "url": "https://github.com/dev-centr/readme-template",
@@ -467,16 +645,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-11-15T18:48:37Z"
-      },
-      {
-        "name": "agent-rules",
-        "description": "Forkable, harness-neutral agent rules library — user.md, harness.md, machine.md layers; 1-step assembly for local AI coding assistants.",
-        "url": "https://github.com/dev-centr/agent-rules",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T18:48:34Z"
       },
       {
         "name": "coordination",
@@ -539,16 +707,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-10T22:42:53Z"
       },
       {
-        "name": "team-docs",
-        "description": "Member-only Antora site — team SOPs and internal runbooks (sister to docs.devcentr.org)",
-        "url": "https://github.com/dev-centr/team-docs",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-11-08T08:56:20Z"
-      },
-      {
         "name": "git-ai-provenance",
         "description": "Read-only parser and public-safe redaction for Git AI attribution notes (refs/notes/ai), in D.",
         "url": "https://github.com/dev-centr/git-ai-provenance",
@@ -557,25 +715,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-11-08T07:26:33Z"
-      },
-      {
-        "name": "harness",
-        "description": "Lightweight D agent harness with persisted actor graphs, Mixr routing, and a local desk UI",
-        "url": "https://github.com/dev-centr/harness",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-08T07:08:33Z"
-      },
-      {
-        "name": "install-coordinator",
-        "url": "https://github.com/dev-centr/install-coordinator",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-07T23:25:57Z"
       },
       {
         "name": "code-lens",
@@ -588,16 +727,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-04T02:47:17Z"
       },
       {
-        "name": "envsafe",
-        "description": "Edit .env files safely from scripts and AI agents: values come from pipes, never argv or output.",
-        "url": "https://github.com/dev-centr/envsafe",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-03T08:41:51Z"
-      },
-      {
         "name": "homebrew-tap",
         "description": "Homebrew tap and Scoop bucket for DevCentr CLIs (Ibex, …)",
         "url": "https://github.com/dev-centr/homebrew-tap",
@@ -608,35 +737,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-03T01:58:27Z"
       },
       {
-        "name": "visual-app-editor",
-        "description": "Offline desktop visual UI builder for Flutter apps: edits real Dart source, loads any widget toolkit.",
-        "url": "https://github.com/dev-centr/visual-app-editor",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-01T18:40:01Z"
-      },
-      {
-        "name": ".github",
-        "url": "https://github.com/dev-centr/.github",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T08:18:40Z"
-      },
-      {
-        "name": "rules-manager",
-        "description": "Compose and watch agent-rules: D rulesd daemon + Electron tray UI",
-        "url": "https://github.com/dev-centr/rules-manager",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T07:59:53Z"
-      },
-      {
         "name": "repo-drive",
         "description": "Standalone forge virtual drive: GUI, tray, sparse FUSE/WinFsp mount for GitHub/GitLab repos",
         "url": "https://github.com/dev-centr/repo-drive",
@@ -645,26 +745,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-10-17T07:59:50Z"
-      },
-      {
-        "name": "ver",
-        "description": "Universal version-control interface — library, CLI, and Qt GUI",
-        "url": "https://github.com/dev-centr/ver",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T07:56:22Z"
-      },
-      {
-        "name": "hive-watch",
-        "description": "Daily git remote fetch for CODE_ROOT hive; writes machine.md stamp and status JSON for agents",
-        "url": "https://github.com/dev-centr/hive-watch",
-        "provider": "github",
-        "owner": "dev-centr",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-10-07T05:35:00Z"
       },
       {
         "name": ".github-private",
@@ -793,6 +873,16 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-06T20:47:27Z"
       },
       {
+        "name": "bw-secrets",
+        "description": "What if BitwardenCLI worked the same way 1Password does? Don't let your agent touch your secrets",
+        "url": "https://github.com/dev-centr/bw-secrets",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-09-08T04:54:21Z"
+      },
+      {
         "name": "dprint-vscode",
         "description": "Visual Studio Code extension for formatting code with dprint.",
         "url": "https://github.com/dev-centr/dprint-vscode",
@@ -851,6 +941,56 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Food truck discovery platform — web, mobile, and API.",
     "repositories": [
       {
+        "name": "docs",
+        "description": "FTN team's internal documentation",
+        "url": "https://github.com/FoodTruckNerdz/docs",
+        "provider": "github",
+        "owner": "FoodTruckNerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:43:23Z"
+      },
+      {
+        "name": "ftn-site",
+        "description": "Food Truck Nerdz Next.js Web App",
+        "url": "https://github.com/FoodTruckNerdz/ftn-site",
+        "provider": "github",
+        "owner": "FoodTruckNerdz",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:41:05Z"
+      },
+      {
+        "name": "onboarding",
+        "description": "Onboarding documentation and Setup GUI to bootstrap dev environment",
+        "url": "https://github.com/FoodTruckNerdz/onboarding",
+        "provider": "github",
+        "owner": "FoodTruckNerdz",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:37Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/FoodTruckNerdz/agent-rules",
+        "provider": "github",
+        "owner": "FoodTruckNerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:22Z"
+      },
+      {
+        "name": ".github",
+        "description": "Public github profile for FTN",
+        "url": "https://github.com/FoodTruckNerdz/.github",
+        "provider": "github",
+        "owner": "FoodTruckNerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:36Z"
+      },
+      {
         "name": "infra",
         "description": "Org-level Pulumi infrastructure (Cloudflare DNS, email deliverability)",
         "url": "https://github.com/FoodTruckNerdz/infra",
@@ -871,26 +1011,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:49Z"
       },
       {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/FoodTruckNerdz/agent-rules",
-        "provider": "github",
-        "owner": "FoodTruckNerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T00:00:50Z"
-      },
-      {
-        "name": "ftn-site",
-        "description": "Food Truck Nerdz Next.js Web App",
-        "url": "https://github.com/FoodTruckNerdz/ftn-site",
-        "provider": "github",
-        "owner": "FoodTruckNerdz",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-10-25T01:33:32Z"
-      },
-      {
         "name": "team-docs",
         "description": "Member-only Antora sister site for team SOPs",
         "url": "https://github.com/FoodTruckNerdz/team-docs",
@@ -899,16 +1019,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-25T01:28:56Z"
-      },
-      {
-        "name": "onboarding",
-        "description": "Onboarding documentation and Setup GUI to bootstrap dev environment",
-        "url": "https://github.com/FoodTruckNerdz/onboarding",
-        "provider": "github",
-        "owner": "FoodTruckNerdz",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-10-24T02:46:00Z"
       },
       {
         "name": "roadmap",
@@ -929,16 +1039,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-24T01:44:59Z"
-      },
-      {
-        "name": "docs",
-        "description": "FTN team's internal documentation",
-        "url": "https://github.com/FoodTruckNerdz/docs",
-        "provider": "github",
-        "owner": "FoodTruckNerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-24T00:57:18Z"
       },
       {
         "name": "developer-portal",
@@ -981,16 +1081,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-23T22:31:12Z"
       },
       {
-        "name": ".github",
-        "description": "Public github profile for FTN",
-        "url": "https://github.com/FoodTruckNerdz/.github",
-        "provider": "github",
-        "owner": "FoodTruckNerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-23T22:31:09Z"
-      },
-      {
         "name": "template",
         "description": "Copy this repository when creating a new repo in FTN",
         "url": "https://github.com/FoodTruckNerdz/template",
@@ -1029,24 +1119,14 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "HCI and UI/UX innovation — honest surfaces, lower cognitive tax.",
     "repositories": [
       {
-        "name": "docs",
-        "description": "HCI Nerdz documentation hub (Antora + Valentus)",
-        "url": "https://github.com/HCI-Nerdz/docs",
+        "name": "HCI-Nerdz.github.io",
+        "description": "HCI Nerdz GitHub Pages site (Astro)",
+        "url": "https://github.com/HCI-Nerdz/HCI-Nerdz.github.io",
         "provider": "github",
         "owner": "HCI-Nerdz",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:51Z"
-      },
-      {
-        "name": ".github",
-        "description": "Organization profile and community health files",
-        "url": "https://github.com/HCI-Nerdz/.github",
-        "provider": "github",
-        "owner": "HCI-Nerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:48Z"
+        "pushedAt": "2026-12-05T01:42:13Z"
       },
       {
         "name": "context-edge",
@@ -1056,7 +1136,27 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "HCI-Nerdz",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:48Z"
+        "pushedAt": "2026-12-04T07:05:01Z"
+      },
+      {
+        "name": "piles",
+        "description": "Canvas email with sentiment signals — pattern, IR, components, and web demo",
+        "url": "https://github.com/HCI-Nerdz/piles",
+        "provider": "github",
+        "owner": "HCI-Nerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-04T07:05:00Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/HCI-Nerdz/agent-rules",
+        "provider": "github",
+        "owner": "HCI-Nerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-04T07:04:58Z"
       },
       {
         "name": "audio-lexicon",
@@ -1066,7 +1166,27 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "HCI-Nerdz",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:47Z"
+        "pushedAt": "2026-12-03T12:14:48Z"
+      },
+      {
+        "name": "docs",
+        "description": "HCI Nerdz documentation hub (Antora + Valentus)",
+        "url": "https://github.com/HCI-Nerdz/docs",
+        "provider": "github",
+        "owner": "HCI-Nerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T05:59:27Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization profile and community health files",
+        "url": "https://github.com/HCI-Nerdz/.github",
+        "provider": "github",
+        "owner": "HCI-Nerdz",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:15:05Z"
       },
       {
         "name": "conversation-canvas",
@@ -1097,26 +1217,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-11-15T19:23:42Z"
-      },
-      {
-        "name": "HCI-Nerdz.github.io",
-        "description": "HCI Nerdz GitHub Pages site (Astro)",
-        "url": "https://github.com/HCI-Nerdz/HCI-Nerdz.github.io",
-        "provider": "github",
-        "owner": "HCI-Nerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T23:54:42Z"
-      },
-      {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/HCI-Nerdz/agent-rules",
-        "provider": "github",
-        "owner": "HCI-Nerdz",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:52:42Z"
       },
       {
         "name": "electron-custom-dialog",
@@ -1177,6 +1277,66 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Themes, workflows, and extensions for Antora documentation sites.",
     "repositories": [
       {
+        "name": "facto-stack",
+        "description": "Facto Antora compose pack: the Valentus theme plus Lunr search with an Ask omnibox, Kroki and Mermaid diagrams with a lightbox, STEM math, page-context keywords, and diagnostics (link validation, orphan, stale-page and nav-drift checks) (and 20 more features)",
+        "url": "https://github.com/antora-supplemental/facto-stack",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T07:23:53Z"
+      },
+      {
+        "name": "valentus-theme",
+        "description": "Composed Antora doc-site chrome (pair with antora-dark-mode)",
+        "url": "https://github.com/antora-supplemental/valentus-theme",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T07:23:27Z"
+      },
+      {
+        "name": "antora-ui-chassis",
+        "description": "Unthemed Antora UI region contracts (chassis): content-viewport, color-scheme hooks. Consumed by Valentus / Default UI peers.",
+        "url": "https://github.com/antora-supplemental/antora-ui-chassis",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:52:34Z"
+      },
+      {
+        "name": "site-nav-tree",
+        "description": "Antora extension: fold all components into the sidebar nav tree without replacing default nav-tree behavior",
+        "url": "https://github.com/antora-supplemental/site-nav-tree",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T03:57:54Z"
+      },
+      {
+        "name": "antora-search-chat",
+        "description": "Antora extension: lunr-first Search/Ask omnibox (wraps @antora/lunr-extension; optional Ask backends)",
+        "url": "https://github.com/antora-supplemental/antora-search-chat",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T03:54:48Z"
+      },
+      {
+        "name": "docs",
+        "description": "Documentation hub for antora-supplemental projects. Antora site with antora-dark-theme.",
+        "url": "https://github.com/antora-supplemental/docs",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:39:07Z"
+      },
+      {
         "name": "antora-extensions-registry",
         "description": "Antora ecosystem registry — extensions, themes, UI modules (registry.antora-supplemental.org)",
         "url": "https://github.com/antora-supplemental/antora-extensions-registry",
@@ -1184,7 +1344,155 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "antora-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-16T22:05:31Z"
+        "pushedAt": "2026-12-01T16:54:42Z"
+      },
+      {
+        "name": "antorareg",
+        "description": "Standalone CLI for the Antora Extensions Registry: install, update, list, verify and eject Antora 3 extensions and UI bundles by editing the playbook in place",
+        "url": "https://github.com/antora-supplemental/antorareg",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T02:48:22Z"
+      },
+      {
+        "name": "link-validator",
+        "description": "Antora extension: Link Validator triage UI + build WARN for outbound links",
+        "url": "https://github.com/antora-supplemental/link-validator",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:04Z"
+      },
+      {
+        "name": "dprint-plugin-asciidoc",
+        "description": "dprint plugin for AsciiDoc. Format .adoc files with dprint (WASM, npm).",
+        "url": "https://github.com/antora-supplemental/dprint-plugin-asciidoc",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:01Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/antora-supplemental/agent-rules",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:04Z"
+      },
+      {
+        "name": "antora-dark-mode",
+        "description": "Dark mode supplemental UI for Antora Default UI — toggle, FOUC prevention, and CSS overrides.",
+        "url": "https://github.com/antora-supplemental/antora-dark-mode",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:04:02Z"
+      },
+      {
+        "name": "architexture-theme",
+        "description": "Bespoke architectural theme for Antora documentation",
+        "url": "https://github.com/antora-supplemental/architexture-theme",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:57Z"
+      },
+      {
+        "name": "skittles-theme",
+        "description": "Antora theme with light and dark schemes for each Skittles color plus a Grape Soda scheme",
+        "url": "https://github.com/antora-supplemental/skittles-theme",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:52Z"
+      },
+      {
+        "name": "soft-nav-page-toc",
+        "url": "https://github.com/antora-supplemental/soft-nav-page-toc",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:49Z"
+      },
+      {
+        "name": "asciidoc-interactive",
+        "description": "Asciidoctor/Antora extension: interactive instruction flows (JSON5)",
+        "url": "https://github.com/antora-supplemental/asciidoc-interactive",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:44Z"
+      },
+      {
+        "name": "page-context",
+        "description": "Asciidoctor/Antora extension: render page audience, usage context, and author credits from page-* attributes",
+        "url": "https://github.com/antora-supplemental/page-context",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:40Z"
+      },
+      {
+        "name": "antora-diagram-engines",
+        "description": "Monorepo: selectable Antora/Asciidoctor diagram extensions (Mermaid CDN client, diagram-zoom, bundle)",
+        "url": "https://github.com/antora-supplemental/antora-diagram-engines",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:03:35Z"
+      },
+      {
+        "name": "nav-typology",
+        "url": "https://github.com/antora-supplemental/nav-typology",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-24T12:33:41Z"
+      },
+      {
+        "name": "linkinator",
+        "description": "Link-inator: click-time outbound link validity hints + archive.org/Wayback button (Antora UI bolt-on)",
+        "url": "https://github.com/antora-supplemental/linkinator",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-23T22:40:50Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization community health files, brand assets, and workflow starter templates for public repos",
+        "url": "https://github.com/antora-supplemental/.github",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:40Z"
+      },
+      {
+        "name": "zed-asciidoc",
+        "description": "Zed support for AsciiDoc syntax",
+        "url": "https://github.com/antora-supplemental/zed-asciidoc",
+        "provider": "github",
+        "owner": "antora-supplemental",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-11-19T22:00:17Z"
       },
       {
         "name": "antora-live",
@@ -1217,36 +1525,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:28Z"
       },
       {
-        "name": "link-validator",
-        "description": "Antora extension: Link Validator triage UI + build WARN for outbound links",
-        "url": "https://github.com/antora-supplemental/link-validator",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:27Z"
-      },
-      {
-        "name": "private-docs-login",
-        "description": "OpenID Connect issuer for private documentation. One GitHub App and a GitLab group opt-in.",
-        "url": "https://github.com/antora-supplemental/private-docs-login",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T18:48:38Z"
-      },
-      {
-        "name": "docs",
-        "description": "Documentation hub for antora-supplemental projects. Antora site with antora-dark-theme.",
-        "url": "https://github.com/antora-supplemental/docs",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-14T03:59:43Z"
-      },
-      {
         "name": "extension-lister",
         "description": "Antora extension: list installed supplemental extensions by purpose / chassis layer",
         "url": "https://github.com/antora-supplemental/extension-lister",
@@ -1257,96 +1535,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-13T23:17:48Z"
       },
       {
-        "name": "valentus-theme",
-        "description": "Composed Antora doc-site chrome (pair with antora-dark-mode)",
-        "url": "https://github.com/antora-supplemental/valentus-theme",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-13T23:17:48Z"
-      },
-      {
-        "name": "facto-stack",
-        "description": "Facto Antora compose pack: the Valentus theme plus Lunr search with an Ask omnibox, Kroki and Mermaid diagrams with a lightbox, STEM math, page-context keywords, and diagnostics (link validation, orphan, stale-page and nav-drift checks) (and 20 more features)",
-        "url": "https://github.com/antora-supplemental/facto-stack",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-08T08:27:45Z"
-      },
-      {
-        "name": "antora-ui-chassis",
-        "description": "Unthemed Antora UI region contracts (chassis): content-viewport, color-scheme hooks. Consumed by Valentus / Default UI peers.",
-        "url": "https://github.com/antora-supplemental/antora-ui-chassis",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-08T08:21:31Z"
-      },
-      {
-        "name": "page-context",
-        "description": "Asciidoctor/Antora extension: render page audience, usage context, and author credits from page-* attributes",
-        "url": "https://github.com/antora-supplemental/page-context",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-08T07:26:27Z"
-      },
-      {
-        "name": "asciidoc-interactive",
-        "description": "Asciidoctor/Antora extension: interactive instruction flows (JSON5)",
-        "url": "https://github.com/antora-supplemental/asciidoc-interactive",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-28T05:59:56Z"
-      },
-      {
-        "name": "antora-search-chat",
-        "description": "Antora extension: lunr-first Search/Ask omnibox (wraps @antora/lunr-extension; optional Ask backends)",
-        "url": "https://github.com/antora-supplemental/antora-search-chat",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T21:53:53Z"
-      },
-      {
-        "name": "antora-diagram-engines",
-        "description": "Monorepo: selectable Antora/Asciidoctor diagram extensions (Mermaid CDN client, diagram-zoom, bundle)",
-        "url": "https://github.com/antora-supplemental/antora-diagram-engines",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T00:17:12Z"
-      },
-      {
-        "name": "antorareg",
-        "description": "Standalone CLI for the Antora Extensions Registry: install, update, list, verify and eject Antora 3 extensions and UI bundles by editing the playbook in place",
-        "url": "https://github.com/antora-supplemental/antorareg",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T00:04:20Z"
-      },
-      {
-        "name": "skittles-theme",
-        "description": "Antora theme with light and dark schemes for each Skittles color plus a Grape Soda scheme",
-        "url": "https://github.com/antora-supplemental/skittles-theme",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-26T19:39:06Z"
-      },
-      {
         "name": "antora-ui-default",
         "description": "Antora Default UI with a light/dark mode toggle (fork of antora/antora-ui-default)",
         "url": "https://gitlab.com/AMDphreak/antora-ui-default",
@@ -1355,16 +1543,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": true,
         "pushedAt": "2026-10-26T06:03:35.347Z"
-      },
-      {
-        "name": "antora-dark-mode",
-        "description": "Dark mode supplemental UI for Antora Default UI — toggle, FOUC prevention, and CSS overrides.",
-        "url": "https://github.com/antora-supplemental/antora-dark-mode",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-26T05:21:27Z"
       },
       {
         "name": "antora-solidstart",
@@ -1387,16 +1565,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-25T09:35:33Z"
       },
       {
-        "name": "architexture-theme",
-        "description": "Bespoke architectural theme for Antora documentation",
-        "url": "https://github.com/antora-supplemental/architexture-theme",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-25T00:00:10Z"
-      },
-      {
         "name": "antora-glossary",
         "description": "Build-time Antora glossary: term pages, letter index, whole-word highlights, and cross-site term sharing",
         "url": "https://github.com/antora-supplemental/antora-glossary",
@@ -1417,15 +1585,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-24T00:43:42Z"
       },
       {
-        "name": "soft-nav-page-toc",
-        "url": "https://github.com/antora-supplemental/soft-nav-page-toc",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-21T06:54:10Z"
-      },
-      {
         "name": "article-zones",
         "url": "https://github.com/antora-supplemental/article-zones",
         "provider": "github",
@@ -1443,45 +1602,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-10-21T06:36:46Z"
-      },
-      {
-        "name": "site-nav-tree",
-        "description": "Antora extension: fold all components into the sidebar nav tree without replacing default nav-tree behavior",
-        "url": "https://github.com/antora-supplemental/site-nav-tree",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-21T06:22:23Z"
-      },
-      {
-        "name": "linkinator",
-        "description": "Link-inator: click-time outbound link validity hints + archive.org/Wayback button (Antora UI bolt-on)",
-        "url": "https://github.com/antora-supplemental/linkinator",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-21T06:14:47Z"
-      },
-      {
-        "name": "nav-typology",
-        "url": "https://github.com/antora-supplemental/nav-typology",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-21T05:23:15Z"
-      },
-      {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/antora-supplemental/agent-rules",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-21T04:30:21Z"
       },
       {
         "name": "antora-workflow-templates",
@@ -1621,16 +1741,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-20T06:24:36Z"
       },
       {
-        "name": "dprint-plugin-asciidoc",
-        "description": "dprint plugin for AsciiDoc. Format .adoc files with dprint (WASM, npm).",
-        "url": "https://github.com/antora-supplemental/dprint-plugin-asciidoc",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-20T03:39:15Z"
-      },
-      {
         "name": "antora-source-resolver",
         "description": "D CLI: find Antora content clones by marker files",
         "url": "https://github.com/antora-supplemental/antora-source-resolver",
@@ -1639,16 +1749,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-10-20T03:22:32Z"
-      },
-      {
-        "name": ".github",
-        "description": "Organization community health files, brand assets, and workflow starter templates for public repos",
-        "url": "https://github.com/antora-supplemental/.github",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T08:18:35Z"
       },
       {
         "name": "demo-data",
@@ -1760,16 +1860,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-08-02T03:59:21.057Z"
       },
       {
-        "name": "zed-asciidoc",
-        "description": "Zed support for AsciiDoc syntax",
-        "url": "https://github.com/antora-supplemental/zed-asciidoc",
-        "provider": "github",
-        "owner": "antora-supplemental",
-        "isPrivate": false,
-        "isFork": true,
-        "pushedAt": "2026-07-09T10:26:24Z"
-      },
-      {
         "name": "jsqu4re_antora_build_fork",
         "description": "A github action to build a antora site",
         "url": "https://github.com/antora-supplemental/jsqu4re_antora_build_fork",
@@ -1828,24 +1918,34 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "D language libraries, GUI tooling, and documentation.",
     "repositories": [
       {
-        "name": "asciidoctor-d",
-        "description": "Native D implementation of Asciidoctor. Fast AsciiDoc processor.",
-        "url": "https://github.com/dlang-supplemental/asciidoctor-d",
+        "name": "docs",
+        "description": "Documentation hub for dlang-supplemental projects. Antora site with antora-dark-theme.",
+        "url": "https://github.com/dlang-supplemental/docs",
         "provider": "github",
         "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:27Z"
+        "pushedAt": "2026-12-06T07:23:46Z"
       },
       {
-        "name": "avalonia-d",
-        "description": "D bindings for Avalonia via a C ABI host, with ShadUI (shadcn-inspired) controls",
-        "url": "https://github.com/dlang-supplemental/avalonia-d",
+        "name": "langcodes",
+        "description": "BCP 47 language tags, normalization, and hyphenless collision checks for D",
+        "url": "https://github.com/dlang-supplemental/langcodes",
         "provider": "github",
         "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:27Z"
+        "pushedAt": "2026-12-05T23:05:57Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/dlang-supplemental/agent-rules",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T08:27:19Z"
       },
       {
         "name": "dlang-supplemental.github.io",
@@ -1855,27 +1955,17 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:26Z"
+        "pushedAt": "2026-12-05T01:42:28Z"
       },
       {
-        "name": "docs",
-        "description": "Documentation hub for dlang-supplemental projects. Antora site with antora-dark-theme.",
-        "url": "https://github.com/dlang-supplemental/docs",
+        "name": "vibe-search-core",
+        "description": "Vibe Search core. CLIP and search backend in D.",
+        "url": "https://github.com/dlang-supplemental/vibe-search-core",
         "provider": "github",
         "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:24Z"
-      },
-      {
-        "name": "dub-publish",
-        "description": "CLI to register Git repositories with the DUB package registry (code.dlang.org)",
-        "url": "https://github.com/dlang-supplemental/dub-publish",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:24Z"
+        "pushedAt": "2026-12-05T01:42:22Z"
       },
       {
         "name": "dubx",
@@ -1885,7 +1975,116 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:23Z"
+        "pushedAt": "2026-12-01T12:35:48Z"
+      },
+      {
+        "name": "dub-publish",
+        "description": "CLI to register Git repositories with the DUB package registry (code.dlang.org)",
+        "url": "https://github.com/dlang-supplemental/dub-publish",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T12:35:44Z"
+      },
+      {
+        "name": "shell-colorizer",
+        "description": "Muted, contrast-safe colorizer for shell and log output, for the D programming language.",
+        "url": "https://github.com/dlang-supplemental/shell-colorizer",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T12:31:45Z"
+      },
+      {
+        "name": "tgc",
+        "description": "Opt-in thread-local garbage collector for D (tgc)",
+        "url": "https://github.com/dlang-supplemental/tgc",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T22:47:05Z"
+      },
+      {
+        "name": "dui",
+        "description": "App-kit on top of dew — state helpers and UI sugar for D (Dew it!)",
+        "url": "https://github.com/dlang-supplemental/dui",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T06:57:26Z"
+      },
+      {
+        "name": "dew",
+        "description": "Modern retained-mode GUI for D — Dew it! (formerly rmgui; use package dew)",
+        "url": "https://github.com/dlang-supplemental/dew",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T06:57:22Z"
+      },
+      {
+        "name": "repo-get",
+        "description": "Multi-VCS repository fetch library for D — SDL profiles for git, svn, hg, fossil, and more.",
+        "url": "https://github.com/dlang-supplemental/repo-get",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:30Z"
+      },
+      {
+        "name": "jxl-rs-d",
+        "description": "D bindings for the jxl-rs JPEG XL decoder (Rust) — browser-class decode for dub",
+        "url": "https://github.com/dlang-supplemental/jxl-rs-d",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:27Z"
+      },
+      {
+        "name": "jxl-d",
+        "description": "JPEG XL for D: jxl-rs decode + libjxl encode",
+        "url": "https://github.com/dlang-supplemental/jxl-d",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:24Z"
+      },
+      {
+        "name": "avalonia-d",
+        "description": "D bindings for Avalonia via a C ABI host, with ShadUI (shadcn-inspired) controls",
+        "url": "https://github.com/dlang-supplemental/avalonia-d",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:09Z"
+      },
+      {
+        "name": "asciidoctor-d",
+        "description": "Native D implementation of Asciidoctor. Fast AsciiDoc processor.",
+        "url": "https://github.com/dlang-supplemental/asciidoctor-d",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:28:05Z"
+      },
+      {
+        "name": ".github",
+        "url": "https://github.com/dlang-supplemental/.github",
+        "provider": "github",
+        "owner": "dlang-supplemental",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:15:18Z"
       },
       {
         "name": "fluidsync-daemon",
@@ -1957,16 +2156,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:16Z"
       },
       {
-        "name": "repo-get",
-        "description": "Multi-VCS repository fetch library for D — SDL profiles for git, svn, hg, fossil, and more.",
-        "url": "https://github.com/dlang-supplemental/repo-get",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:15Z"
-      },
-      {
         "name": "vibe-search-desktop",
         "description": "Vibe Search desktop client and UI.",
         "url": "https://github.com/dlang-supplemental/vibe-search-desktop",
@@ -2007,45 +2196,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:12Z"
       },
       {
-        "name": "tgc",
-        "description": "Opt-in thread-local garbage collector for D (tgc)",
-        "url": "https://github.com/dlang-supplemental/tgc",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-10T21:15:34Z"
-      },
-      {
-        "name": "dui",
-        "description": "App-kit on top of dew — state helpers and UI sugar for D (Dew it!)",
-        "url": "https://github.com/dlang-supplemental/dui",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-10T21:15:28Z"
-      },
-      {
-        "name": "dew",
-        "description": "Modern retained-mode GUI for D — Dew it! (formerly rmgui; use package dew)",
-        "url": "https://github.com/dlang-supplemental/dew",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-10T21:15:11Z"
-      },
-      {
-        "name": ".github",
-        "url": "https://github.com/dlang-supplemental/.github",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T08:18:27Z"
-      },
-      {
         "name": "hybrid-search-core",
         "description": "Hybrid keyword+semantic static search engine (D, WASM-ready)",
         "url": "https://github.com/dlang-supplemental/hybrid-search-core",
@@ -2066,16 +2216,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-08T18:08:57Z"
       },
       {
-        "name": "vibe-search-core",
-        "description": "Vibe Search core. CLIP and search backend in D.",
-        "url": "https://github.com/dlang-supplemental/vibe-search-core",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T21:35:46Z"
-      },
-      {
         "name": ".github-private",
         "url": "https://github.com/dlang-supplemental/.github-private",
         "provider": "github",
@@ -2083,16 +2223,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-06T20:51:03Z"
-      },
-      {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/dlang-supplemental/agent-rules",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:51:00Z"
       },
       {
         "name": "densor",
@@ -2123,26 +2253,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-10-06T20:50:54Z"
-      },
-      {
-        "name": "jxl-d",
-        "description": "JPEG XL for D: jxl-rs decode + libjxl encode",
-        "url": "https://github.com/dlang-supplemental/jxl-d",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:50:40Z"
-      },
-      {
-        "name": "jxl-rs-d",
-        "description": "D bindings for the jxl-rs JPEG XL decoder (Rust) — browser-class decode for dub",
-        "url": "https://github.com/dlang-supplemental/jxl-rs-d",
-        "provider": "github",
-        "owner": "dlang-supplemental",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:50:40Z"
       },
       {
         "name": "vello-d",
@@ -2311,14 +2421,14 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Personal repositories on any git host.",
     "repositories": [
       {
-        "name": "amdphreak.github.io",
-        "description": "Developer Profile for AMDphreak",
-        "url": "https://github.com/AMDphreak/amdphreak.github.io",
+        "name": "jobtangent",
+        "description": "Career journey: timeline, role-family profiles, resume builder",
+        "url": "https://github.com/AMDphreak/jobtangent",
         "provider": "github",
         "owner": "AMDphreak",
-        "isPrivate": false,
+        "isPrivate": true,
         "isFork": false,
-        "pushedAt": "2026-11-17T07:46:52Z"
+        "pushedAt": "2026-12-06T06:52:30Z"
       },
       {
         "name": "AMDphreak",
@@ -2327,7 +2437,106 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "AMDphreak",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-16T18:36:03Z"
+        "pushedAt": "2026-12-05T17:15:17Z"
+      },
+      {
+        "name": "vote-primer",
+        "description": "SolidStart voter research for Memphis Nov 2026 — candidates, ballot issues, comparisons; Turso + static export.",
+        "url": "https://github.com/AMDphreak/vote-primer",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-12-02T06:21:00Z"
+      },
+      {
+        "name": "winget-pkgs",
+        "description": "The Microsoft community Windows Package Manager manifest repository",
+        "url": "https://github.com/AMDphreak/winget-pkgs",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-12-01T22:34:02Z"
+      },
+      {
+        "name": "bookmark-cleaner-ai",
+        "url": "https://github.com/AMDphreak/bookmark-cleaner-ai",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T21:41:59Z"
+      },
+      {
+        "name": "league-recorder",
+        "description": "Hi performance League of Legends replay recorder in D Lang",
+        "url": "https://github.com/AMDphreak/league-recorder",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T19:29:40Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Modular agent rules with a 1-step assembly preamble for local AI harnesses (Cursor, Antigravity, VSCode).",
+        "url": "https://github.com/AMDphreak/agent-rules",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-12-01T16:15:51Z"
+      },
+      {
+        "name": "site-downloader",
+        "description": "Comprehensive toolset for downloading and archiving websites to static, offline copies.",
+        "url": "https://github.com/AMDphreak/site-downloader",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T12:35:06Z"
+      },
+      {
+        "name": "amdphreak.github.io",
+        "description": "Developer Profile for AMDphreak",
+        "url": "https://github.com/AMDphreak/amdphreak.github.io",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T12:32:58Z"
+      },
+      {
+        "name": "notorious",
+        "description": "Sticky notes + Notepad hybrid (D + dui/dew)",
+        "url": "https://github.com/AMDphreak/notorious",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T08:17:25Z"
+      },
+      {
+        "name": ".issues",
+        "description": "Umbrella: AI issue submissions + local forge metadata archives for issues-browser.",
+        "url": "https://github.com/AMDphreak/.issues",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-30T07:41:15Z"
+      },
+      {
+        "name": "PowerToys",
+        "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+        "url": "https://github.com/AMDphreak/PowerToys",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-11-30T03:48:14Z"
       },
       {
         "name": "zone-out",
@@ -2336,7 +2545,37 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "AMDphreak",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:52Z"
+        "pushedAt": "2026-11-29T20:26:54Z"
+      },
+      {
+        "name": "heretic",
+        "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+        "url": "https://github.com/AMDphreak/heretic",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-11-28T10:32:25Z"
+      },
+      {
+        "name": "zed-asciidoc",
+        "description": "Zed support for AsciiDoc syntax",
+        "url": "https://github.com/AMDphreak/zed-asciidoc",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": false,
+        "isFork": true,
+        "pushedAt": "2026-11-19T22:00:48Z"
+      },
+      {
+        "name": "bigrpic.com",
+        "description": "Photography studio website for bigrPicture",
+        "url": "https://github.com/AMDphreak/bigrpic.com",
+        "provider": "github",
+        "owner": "AMDphreak",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-11-18T08:01:01Z"
       },
       {
         "name": "jxl_ffi",
@@ -2358,15 +2597,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T19:23:51Z"
       },
       {
-        "name": "bookmark-cleaner-ai",
-        "url": "https://github.com/AMDphreak/bookmark-cleaner-ai",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:50Z"
-      },
-      {
         "name": "crystaldiskmark-dlang",
         "description": "CrystalDiskMark rewrite in Dlang",
         "url": "https://github.com/AMDphreak/crystaldiskmark-dlang",
@@ -2375,25 +2605,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-11-15T19:23:50Z"
-      },
-      {
-        "name": "notorious",
-        "description": "Sticky notes + Notepad hybrid (D + dui/dew)",
-        "url": "https://github.com/AMDphreak/notorious",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:49Z"
-      },
-      {
-        "name": "orbris",
-        "url": "https://github.com/AMDphreak/orbris",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:47Z"
       },
       {
         "name": "guidance-host",
@@ -2455,46 +2666,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-13T22:39:44Z"
       },
       {
-        "name": "bigrpic.com",
-        "description": "Photography studio website for bigrPicture",
-        "url": "https://github.com/AMDphreak/bigrpic.com",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-11-13T22:35:02Z"
-      },
-      {
-        "name": "voter-intel",
-        "description": "SolidStart voter research for Memphis Nov 2026 — candidates, ballot issues, comparisons; Turso + static export.",
-        "url": "https://github.com/AMDphreak/voter-intel",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-11-13T04:43:56Z"
-      },
-      {
-        "name": "jobtangent",
-        "description": "Career journey: timeline, role-family profiles, resume builder",
-        "url": "https://github.com/AMDphreak/jobtangent",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-11-13T04:29:28Z"
-      },
-      {
-        "name": ".issues",
-        "description": "Umbrella: AI issue submissions + local forge metadata archives for issues-browser.",
-        "url": "https://github.com/AMDphreak/.issues",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-12T02:05:14Z"
-      },
-      {
         "name": "context7",
         "description": "Context7 Platform -- Up-to-date code documentation for LLMs and AI code editors",
         "url": "https://github.com/AMDphreak/context7",
@@ -2515,16 +2686,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-11T00:39:32Z"
       },
       {
-        "name": "agent-rules",
-        "description": "Modular agent rules with a 1-step assembly preamble for local AI harnesses (Cursor, Antigravity, VSCode).",
-        "url": "https://github.com/AMDphreak/agent-rules",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": true,
-        "pushedAt": "2026-11-08T15:02:55Z"
-      },
-      {
         "name": "dub",
         "description": "Package and build management system for D",
         "url": "https://github.com/AMDphreak/dub",
@@ -2543,16 +2704,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": true,
         "pushedAt": "2026-11-03T08:45:55Z"
-      },
-      {
-        "name": "scribe",
-        "description": "Edit Markdown/AsciiDoc in GitHub static site repos — for non-technical users",
-        "url": "https://github.com/AMDphreak/scribe",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-02T21:04:04Z"
       },
       {
         "name": "google-docs-asciidoc-markdown-converter",
@@ -2620,16 +2771,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-21T03:08:44.056Z"
-      },
-      {
-        "name": "site-downloader",
-        "description": "Comprehensive toolset for downloading and archiving websites to static, offline copies.",
-        "url": "https://github.com/AMDphreak/site-downloader",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-17T12:50:08Z"
       },
       {
         "name": "asciidoctor-emoji",
@@ -2917,16 +3058,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-10-06T20:42:09Z"
       },
       {
-        "name": "multimux",
-        "description": "Multichannel audio mixdown tool for video files powered by ffmpeg",
-        "url": "https://github.com/AMDphreak/multimux",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:42:07Z"
-      },
-      {
         "name": "project-plans",
         "description": "Private Cursor/business plan seeds",
         "url": "https://github.com/AMDphreak/project-plans",
@@ -3046,16 +3177,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-08-25T10:06:25Z"
       },
       {
-        "name": "winget-pkgs",
-        "description": "The Microsoft community Windows Package Manager manifest repository",
-        "url": "https://github.com/AMDphreak/winget-pkgs",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": true,
-        "pushedAt": "2026-08-25T10:04:24Z"
-      },
-      {
         "name": "Gittyup",
         "description": "Understand your Git history!",
         "url": "https://github.com/AMDphreak/Gittyup",
@@ -3114,16 +3235,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": true,
         "pushedAt": "2026-07-27T03:47:41Z"
-      },
-      {
-        "name": "PowerToys",
-        "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
-        "url": "https://github.com/AMDphreak/PowerToys",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": true,
-        "pushedAt": "2026-07-27T02:15:29Z"
       },
       {
         "name": "turso-cli",
@@ -3671,6 +3782,16 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Formatting tooling organization.",
     "repositories": [
       {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/formatte/agent-rules",
+        "provider": "github",
+        "owner": "formatte",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:26Z"
+      },
+      {
         "name": ".github",
         "description": "Organization profile and community health files",
         "url": "https://github.com/formatte/.github",
@@ -3678,7 +3799,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "formatte",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:51:08Z"
+        "pushedAt": "2026-11-21T06:15:10Z"
       },
       {
         "name": ".github-private",
@@ -3689,16 +3810,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-06T20:51:08Z"
-      },
-      {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/formatte/agent-rules",
-        "provider": "github",
-        "owner": "formatte",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:51:05Z"
       },
       {
         "name": "project-plans",
@@ -3713,239 +3824,60 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     ]
   },
   {
-    "identity": "openshellorg",
-    "id": "openshellorg",
-    "title": "Open Shell Org",
-    "tagline": "Open Shell community.",
+    "identity": "FreeCLI",
+    "id": "FreeCLI",
+    "title": "FreeCLI",
+    "tagline": "Open specs for CLIs and shells.",
     "repositories": [
-      {
-        "name": "prohelp",
-        "description": "Progressive & Professional Help CLI Interceptor and Library",
-        "url": "https://github.com/openshellorg/prohelp",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:35Z"
-      },
       {
         "name": "about",
         "description": "Orient yourself: OS/distro, shell, and how to look around — Cosmopolitan APE universal binary",
-        "url": "https://github.com/openshellorg/about",
+        "url": "https://github.com/FreeCLI/about",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:26Z"
-      },
-      {
-        "name": "command-namespace",
-        "description": "Hierarchical command namespace spec, JSON Schemas and D registry library (replaces PATH lookup)",
-        "url": "https://github.com/openshellorg/command-namespace",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:26Z"
-      },
-      {
-        "name": "config-lifecycle",
-        "description": "Classify, match, and alert on CLI config keys — never drop detection of expired keys",
-        "url": "https://github.com/openshellorg/config-lifecycle",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:25Z"
-      },
-      {
-        "name": "info",
-        "description": "OpenShellOrg Info TUI — modern GNU Info reader (upstreamable info replacement)",
-        "url": "https://github.com/openshellorg/info",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:24Z"
+        "pushedAt": "2026-12-06T05:42:47Z"
       },
       {
         "name": "install",
         "description": "Resolver-style install front door across package managers (winget, scoop, npm, ...)",
-        "url": "https://github.com/openshellorg/install",
+        "url": "https://github.com/FreeCLI/install",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:23Z"
-      },
-      {
-        "name": "isolate",
-        "description": "Front door for isolation levels: overlay, fence, partition, guest",
-        "url": "https://github.com/openshellorg/isolate",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:22Z"
-      },
-      {
-        "name": "nu-emit",
-        "description": "C-first API to emit Nushell-friendly structured rows (JSONL) without hand-rolled JSON",
-        "url": "https://github.com/openshellorg/nu-emit",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:22Z"
-      },
-      {
-        "name": "nu-require",
-        "description": "Require Nushell as the host shell for tailored CLIs (validate + optional relaunch/install)",
-        "url": "https://github.com/openshellorg/nu-require",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:20Z"
-      },
-      {
-        "name": "open-terminal",
-        "description": "Greenfield D terminal host: decoupled session index + PTY session windows (scaffold)",
-        "url": "https://github.com/openshellorg/open-terminal",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:20Z"
-      },
-      {
-        "name": "opensh.org",
-        "description": "OpenShellOrg GitHub Pages site",
-        "url": "https://github.com/openshellorg/opensh.org",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:20Z"
-      },
-      {
-        "name": "prohelp-cli",
-        "description": "CLI framework bridges for Prohelp (arsd.cli and related routers)",
-        "url": "https://github.com/openshellorg/prohelp-cli",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:18Z"
-      },
-      {
-        "name": "project-map",
-        "description": "Detect technology stacks in a directory tree and classify files by role",
-        "url": "https://github.com/openshellorg/project-map",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:16Z"
-      },
-      {
-        "name": "project-plans",
-        "description": "Private Cursor/business plan seeds",
-        "url": "https://github.com/openshellorg/project-plans",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": true,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:16Z"
-      },
-      {
-        "name": "shell-architecture",
-        "description": "OpenShellOrg thesis: structured shell pipelines, SOS relationship, Nushell advocacy",
-        "url": "https://github.com/openshellorg/shell-architecture",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:14Z"
-      },
-      {
-        "name": "terminal-gui-prompts",
-        "description": "Terminal prompts that promote to native GUI dialogs when a TTY has a desktop; always echo prompt text for pipes/AI.",
-        "url": "https://github.com/openshellorg/terminal-gui-prompts",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:12Z"
-      },
-      {
-        "name": "versions",
-        "description": "Universal version manager over the command namespace",
-        "url": "https://github.com/openshellorg/versions",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:12Z"
-      },
-      {
-        "name": "docs",
-        "description": "OpenShellOrg documentation hub. Antora site aggregating openshellorg projects (SOS + companion tooling docs).",
-        "url": "https://github.com/openshellorg/docs",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-13T06:03:39Z"
-      },
-      {
-        "name": "shell-framework",
-        "description": "OpenShellOrg shell framework: modular extension host (Prohelp and surfaces plug in; canon lives in shell-architecture)",
-        "url": "https://github.com/openshellorg/shell-framework",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-27T02:46:27Z"
+        "pushedAt": "2026-12-06T05:42:43Z"
       },
       {
         "name": "name",
         "description": "Read-only inspection and audit of the command namespace: which, conflicts, packages",
-        "url": "https://github.com/openshellorg/name",
+        "url": "https://github.com/FreeCLI/name",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-26T23:47:29Z"
+        "pushedAt": "2026-12-06T05:42:39Z"
       },
       {
-        "name": ".github",
-        "url": "https://github.com/openshellorg/.github",
+        "name": "prohelp",
+        "description": "Progressive & Professional Help CLI Interceptor and Library",
+        "url": "https://github.com/FreeCLI/prohelp",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:49:15Z"
+        "pushedAt": "2026-12-06T05:41:48Z"
       },
       {
-        "name": "agent-rules",
-        "description": "Org wrapper for shared agent-rules template",
-        "url": "https://github.com/openshellorg/agent-rules",
+        "name": "plush",
+        "description": "Plus Shell (plush), a D language structured shell runtime. Default oso syntax mode, with nu and bash compatibility modes.",
+        "url": "https://github.com/FreeCLI/plush",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:49:11Z"
-      },
-      {
-        "name": "open-shell",
-        "description": "Open Shell — Dlang structured shell runtime. Default oso syntax mode; nu and bash compatibility modes.",
-        "url": "https://github.com/openshellorg/open-shell",
-        "provider": "github",
-        "owner": "openshellorg",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:49:05Z"
+        "pushedAt": "2026-12-06T05:41:45Z"
       },
       {
         "name": "openshellorg.github.io",
@@ -3955,27 +3887,395 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "openshellorg",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:49:00Z"
+        "pushedAt": "2026-12-06T04:38:16Z"
       },
       {
-        "name": "shell-context",
-        "description": "SDL schema and polyglot libraries for CLI/shell persistent context negotiation.",
-        "url": "https://github.com/openshellorg/shell-context",
+        "name": "opensh.org",
+        "description": "Public site for FreeCLI. The hostname is still opensh.org.",
+        "url": "https://github.com/openshellorg/opensh.org",
         "provider": "github",
         "owner": "openshellorg",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:48:53Z"
+        "pushedAt": "2026-12-06T04:38:13Z"
+      },
+      {
+        "name": "docs",
+        "description": "FreeCLI documentation hub. Antora site for the specs and companion tooling.",
+        "url": "https://github.com/openshellorg/docs",
+        "provider": "github",
+        "owner": "openshellorg",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:38:07Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization profile and shared brand assets for FreeCLI.",
+        "url": "https://github.com/FreeCLI/.github",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:28:46Z"
+      },
+      {
+        "name": "versions",
+        "description": "Universal version manager over the command namespace",
+        "url": "https://github.com/FreeCLI/versions",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:31Z"
+      },
+      {
+        "name": "terminal-gui-prompts",
+        "description": "Terminal prompts that promote to native GUI dialogs when a TTY has a desktop; always echo prompt text for pipes/AI.",
+        "url": "https://github.com/FreeCLI/terminal-gui-prompts",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:29Z"
+      },
+      {
+        "name": "shell-framework",
+        "description": "FreeCLI shell framework: modular extension host. Prohelp and other surfaces plug in. Canon lives in shell-architecture.",
+        "url": "https://github.com/FreeCLI/shell-framework",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:26Z"
+      },
+      {
+        "name": "shell-context",
+        "description": "SDL schema and polyglot libraries for CLI/shell persistent context negotiation.",
+        "url": "https://github.com/FreeCLI/shell-context",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:23Z"
+      },
+      {
+        "name": "shell-architecture",
+        "description": "FreeCLI thesis: structured shell pipelines, SOS, and Nushell advocacy.",
+        "url": "https://github.com/FreeCLI/shell-architecture",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:20Z"
+      },
+      {
+        "name": "project-plans",
+        "description": "Private Cursor/business plan seeds",
+        "url": "https://github.com/FreeCLI/project-plans",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:17Z"
+      },
+      {
+        "name": "project-map",
+        "description": "Detect technology stacks in a directory tree and classify files by role",
+        "url": "https://github.com/FreeCLI/project-map",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:14Z"
+      },
+      {
+        "name": "prohelp-cli",
+        "description": "CLI framework bridges for Prohelp (arsd.cli and related routers)",
+        "url": "https://github.com/FreeCLI/prohelp-cli",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:11Z"
+      },
+      {
+        "name": "open-terminal",
+        "description": "Greenfield D terminal host: decoupled session index + PTY session windows (scaffold)",
+        "url": "https://github.com/FreeCLI/open-terminal",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:08Z"
+      },
+      {
+        "name": "nu-require",
+        "description": "Require Nushell as the host shell for tailored CLIs (validate + optional relaunch/install)",
+        "url": "https://github.com/FreeCLI/nu-require",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:05Z"
+      },
+      {
+        "name": "nu-emit",
+        "description": "C-first API to emit Nushell-friendly structured rows (JSONL) without hand-rolled JSON",
+        "url": "https://github.com/FreeCLI/nu-emit",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:24:02Z"
+      },
+      {
+        "name": "isolate",
+        "description": "Front door for isolation levels: overlay, fence, partition, guest",
+        "url": "https://github.com/FreeCLI/isolate",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:23:59Z"
+      },
+      {
+        "name": "info",
+        "description": "FreeCLI Info TUI. A modern GNU Info reader meant to be upstreamable.",
+        "url": "https://github.com/FreeCLI/info",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:23:53Z"
+      },
+      {
+        "name": "config-lifecycle",
+        "description": "Classify, match, and alert on CLI config keys — never drop detection of expired keys",
+        "url": "https://github.com/FreeCLI/config-lifecycle",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:23:50Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/FreeCLI/agent-rules",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:23:47Z"
+      },
+      {
+        "name": "command-namespace",
+        "description": "Hierarchical command namespace spec, JSON Schemas and D registry library (replaces PATH lookup)",
+        "url": "https://github.com/FreeCLI/command-namespace",
+        "provider": "github",
+        "owner": "FreeCLI",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-06T04:23:37Z"
       },
       {
         "name": "terminal",
         "description": "The new Windows Terminal and the original Windows console host, all in the same place!",
-        "url": "https://github.com/openshellorg/terminal",
+        "url": "https://github.com/FreeCLI/terminal",
         "provider": "github",
-        "owner": "openshellorg",
+        "owner": "FreeCLI",
         "isPrivate": false,
         "isFork": true,
-        "pushedAt": "2026-07-26T09:03:06Z"
+        "pushedAt": "2026-12-06T04:23:28Z"
+      }
+    ]
+  },
+  {
+    "identity": "Desktop-Tooling",
+    "id": "Desktop-Tooling",
+    "title": "Desktop Tooling",
+    "tagline": "OS-level desktop utilities: Explorer, theming, launchers.",
+    "repositories": [
+      {
+        "name": "Desktop-Tooling.github.io",
+        "description": "Desktop Tooling GitHub Pages site (SolidStart static)",
+        "url": "https://github.com/Desktop-Tooling/Desktop-Tooling.github.io",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T02:39:09Z"
+      },
+      {
+        "name": "nikon-camera-bridge",
+        "description": "Webcam Bridge for Nikon: use your Nikon USB webcam in Zoom, Teams, or OBS as a virtual camera, with HTTP control for focus and exposure. Windows first, open source.",
+        "url": "https://github.com/Desktop-Tooling/nikon-camera-bridge",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:44:14Z"
+      },
+      {
+        "name": "secure-voice-changer",
+        "description": "Irreversible real-time voice anonymizer, vocoder, and DAG DSP rack for journalists and anonymous sources — ships with Audio Device Duplicator (virtual audio cable)",
+        "url": "https://github.com/Desktop-Tooling/secure-voice-changer",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-04T02:27:41Z"
+      },
+      {
+        "name": "audio-device-duplicator",
+        "description": "Virtual audio cable, audio device duplicator, and self-healing Windows APO bridge with automatic sample-rate/channel-width detection and mixdown",
+        "url": "https://github.com/Desktop-Tooling/audio-device-duplicator",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-04T02:03:03Z"
+      },
+      {
+        "name": "scribe",
+        "description": "Edit Markdown/AsciiDoc in GitHub static site repos — for non-technical users",
+        "url": "https://github.com/Desktop-Tooling/scribe",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T19:28:24Z"
+      },
+      {
+        "name": "nocturne",
+        "description": "Desktop sun-moon cycle and night-progress widget built with D and dlangui",
+        "url": "https://github.com/Desktop-Tooling/nocturne",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T19:25:00Z"
+      },
+      {
+        "name": "perfalyzer",
+        "description": "Frame-timing lag/hitch analyzer and display performance diagnostic suite (D/LDC2 libraries, CLI, and Tauri v2 + SolidJS desktop GUI)",
+        "url": "https://github.com/Desktop-Tooling/perfalyzer",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T17:32:47Z"
+      },
+      {
+        "name": "docs",
+        "description": "Desktop Tooling documentation hub (Antora + Valentus)",
+        "url": "https://github.com/Desktop-Tooling/docs",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-01T13:34:41Z"
+      },
+      {
+        "name": "explorer-refresh-thumbcache",
+        "description": "Windows 11 Explorer context menu: refresh thumbnail cache (D/LDC, -nogc)",
+        "url": "https://github.com/Desktop-Tooling/explorer-refresh-thumbcache",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:27:07Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org overlay for shared agent-rules (canonical: https://github.com/dev-centr/agent-rules)",
+        "url": "https://github.com/Desktop-Tooling/agent-rules",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:13Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization profile and community health files",
+        "url": "https://github.com/Desktop-Tooling/.github",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:45Z"
+      },
+      {
+        "name": "grammaton-ui-shell",
+        "description": "Grammaton UI Shell — non-frustrating Windows/Linux desktop UI shell on an Erlang-style actor runtime (D)",
+        "url": "https://github.com/Desktop-Tooling/grammaton-ui-shell",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-15T19:23:15Z"
+      },
+      {
+        "name": "activity-map-shell",
+        "description": "Windows GUI: 2D process/activity map with blocks, launcher, and window thumbnails",
+        "url": "https://github.com/Desktop-Tooling/activity-map-shell",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-25T20:34:32Z"
+      },
+      {
+        "name": "Desktop-Assistant-AI",
+        "description": "An AI to help users when they don't know what to do, with emphasis on code help",
+        "url": "https://github.com/Desktop-Tooling/Desktop-Assistant-AI",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:52:13Z"
+      },
+      {
+        "name": "svgesus",
+        "description": "Windows SVG thumbnail shell extension (SVG Jesus). D + NanoSVG.",
+        "url": "https://github.com/Desktop-Tooling/svgesus",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:52:06Z"
+      },
+      {
+        "name": "Thumbelina",
+        "description": "Thumbelina — multiboot USB orchestrator: live ISOs, thin Btrfs installs, or both",
+        "url": "https://github.com/Desktop-Tooling/Thumbelina",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:52:06Z"
+      },
+      {
+        "name": "Windows-Theme-Autochanger",
+        "description": "Dark mode auto-changer for Windows 11 at night",
+        "url": "https://github.com/Desktop-Tooling/Windows-Theme-Autochanger",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:52:01Z"
+      },
+      {
+        "name": "multimux",
+        "description": "Multichannel audio mixdown tool for video files powered by ffmpeg",
+        "url": "https://github.com/Desktop-Tooling/multimux",
+        "provider": "github",
+        "owner": "Desktop-Tooling",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:42:07Z"
       }
     ]
   },
@@ -3986,33 +4286,13 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Photo service and documentation.",
     "repositories": [
       {
-        "name": "discussion",
-        "description": "Public Discussion repository for tech-savvy fans",
-        "url": "https://github.com/LinxPhotos/discussion",
-        "provider": "github",
-        "owner": "LinxPhotos",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:37Z"
-      },
-      {
-        "name": "LinxPhotos.github.io",
-        "description": "LinxPhotos organization homepage",
-        "url": "https://github.com/LinxPhotos/LinxPhotos.github.io",
-        "provider": "github",
-        "owner": "LinxPhotos",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-15T19:23:31Z"
-      },
-      {
         "name": "photo-service",
         "url": "https://github.com/LinxPhotos/photo-service",
         "provider": "github",
         "owner": "LinxPhotos",
         "isPrivate": true,
         "isFork": false,
-        "pushedAt": "2026-11-15T12:41:53Z"
+        "pushedAt": "2026-12-03T02:36:43Z"
       },
       {
         "name": "instalay",
@@ -4022,16 +4302,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "LinxPhotos",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-09T11:05:11Z"
-      },
-      {
-        "name": ".github",
-        "url": "https://github.com/LinxPhotos/.github",
-        "provider": "github",
-        "owner": "LinxPhotos",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:49:30Z"
+        "pushedAt": "2026-11-29T20:28:43Z"
       },
       {
         "name": "agent-rules",
@@ -4041,16 +4312,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "LinxPhotos",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:49:25Z"
-      },
-      {
-        "name": "docs",
-        "url": "https://github.com/LinxPhotos/docs",
-        "provider": "github",
-        "owner": "LinxPhotos",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-10-06T20:49:25Z"
+        "pushedAt": "2026-11-29T20:24:35Z"
       },
       {
         "name": "instalay-site",
@@ -4060,7 +4322,45 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "owner": "LinxPhotos",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:49:21Z"
+        "pushedAt": "2026-11-29T19:02:35Z"
+      },
+      {
+        "name": "docs",
+        "url": "https://github.com/LinxPhotos/docs",
+        "provider": "github",
+        "owner": "LinxPhotos",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T19:02:33Z"
+      },
+      {
+        "name": ".github",
+        "url": "https://github.com/LinxPhotos/.github",
+        "provider": "github",
+        "owner": "LinxPhotos",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:15:01Z"
+      },
+      {
+        "name": "LinxPhotos.github.io",
+        "description": "LinxPhotos organization homepage",
+        "url": "https://github.com/LinxPhotos/LinxPhotos.github.io",
+        "provider": "github",
+        "owner": "LinxPhotos",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-18T07:26:18Z"
+      },
+      {
+        "name": "discussion",
+        "description": "Public Discussion repository for tech-savvy fans",
+        "url": "https://github.com/LinxPhotos/discussion",
+        "provider": "github",
+        "owner": "LinxPhotos",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-15T19:23:37Z"
       },
       {
         "name": "photo-finder",
@@ -4081,6 +4381,256 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": true,
         "isFork": false,
         "pushedAt": "2026-10-06T20:49:15Z"
+      }
+    ]
+  },
+  {
+    "identity": "connectome-fs",
+    "id": "connectome-fs",
+    "title": "Connectome Filesystem",
+    "tagline": "Graph-native filesystem substrate.",
+    "repositories": [
+      {
+        "name": "connectome-fs.github.io",
+        "description": "Organization website for connectome-fs (SolidStart) — docs live at /docs/ from the docs hub",
+        "url": "https://github.com/connectome-fs/connectome-fs.github.io",
+        "provider": "github",
+        "owner": "connectome-fs",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:43:08Z"
+      },
+      {
+        "name": "docs",
+        "description": "Antora documentation hub for connectome-fs (Valentus/Facto) — not the marketing website",
+        "url": "https://github.com/connectome-fs/docs",
+        "provider": "github",
+        "owner": "connectome-fs",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:42:50Z"
+      },
+      {
+        "name": "connectome-fs",
+        "description": "Graph-native filesystem substrate: GUID nodes, associations, editions — hierarchy as a navigation slice",
+        "url": "https://github.com/connectome-fs/connectome-fs",
+        "provider": "github",
+        "owner": "connectome-fs",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-05T01:42:42Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/connectome-fs/agent-rules",
+        "provider": "github",
+        "owner": "connectome-fs",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:09Z"
+      },
+      {
+        "name": ".github",
+        "description": "Org profile and shared GitHub assets for connectome-fs",
+        "url": "https://github.com/connectome-fs/.github",
+        "provider": "github",
+        "owner": "connectome-fs",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:15:13Z"
+      }
+    ]
+  },
+  {
+    "identity": "nonprofit-resources",
+    "id": "nonprofit-resources",
+    "title": "Nonprofit Resources",
+    "tagline": "Free and discounted digital tools for nonprofits.",
+    "repositories": [
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/nonprofit-resources/agent-rules",
+        "provider": "github",
+        "owner": "nonprofit-resources",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:40Z"
+      },
+      {
+        "name": ".github",
+        "description": "Org profile and brand assets",
+        "url": "https://github.com/nonprofit-resources/.github",
+        "provider": "github",
+        "owner": "nonprofit-resources",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:57Z"
+      },
+      {
+        "name": "website",
+        "description": "Nonprofit digital resources catalog (SolidStart)",
+        "url": "https://github.com/nonprofit-resources/website",
+        "provider": "github",
+        "owner": "nonprofit-resources",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-13T14:40:47Z"
+      },
+      {
+        "name": "infra",
+        "description": "Pulumi infra for nonprofit-resources.org",
+        "url": "https://github.com/nonprofit-resources/infra",
+        "provider": "github",
+        "owner": "nonprofit-resources",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:51:39Z"
+      }
+    ]
+  },
+  {
+    "identity": "PolyglotScan",
+    "id": "PolyglotScan",
+    "title": "PolyglotScan",
+    "tagline": "Native desktop scanner.",
+    "repositories": [
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/PolyglotScan/agent-rules",
+        "provider": "github",
+        "owner": "PolyglotScan",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:48Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization profile README for PolyglotScan.",
+        "url": "https://github.com/PolyglotScan/.github",
+        "provider": "github",
+        "owner": "PolyglotScan",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:53Z"
+      },
+      {
+        "name": "polyglotscan",
+        "description": "Native D scanner app: zoomable preview, pluggable WIA/TWAIN/eSCL backends, PDF/PNG/JPEG/JPEG-XL.",
+        "url": "https://github.com/PolyglotScan/polyglotscan",
+        "provider": "github",
+        "owner": "PolyglotScan",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-06T20:51:56Z"
+      }
+    ]
+  },
+  {
+    "identity": "RepoLab-dev",
+    "id": "RepoLab-dev",
+    "title": "RepoLab",
+    "tagline": "One UI for Git hosts and repositories.",
+    "repositories": [
+      {
+        "name": "agent-rules",
+        "description": "Org wrapper for shared agent-rules template",
+        "url": "https://github.com/RepoLab-dev/agent-rules",
+        "provider": "github",
+        "owner": "RepoLab-dev",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:53Z"
+      },
+      {
+        "name": ".github",
+        "description": "Organization profile and brand assets",
+        "url": "https://github.com/RepoLab-dev/.github",
+        "provider": "github",
+        "owner": "RepoLab-dev",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:49Z"
+      },
+      {
+        "name": "website",
+        "description": "RepoLab product site (SolidStart)",
+        "url": "https://github.com/RepoLab-dev/website",
+        "provider": "github",
+        "owner": "RepoLab-dev",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-15T06:03:54Z"
+      },
+      {
+        "name": "docs",
+        "description": "RepoLabs documentation hub",
+        "url": "https://github.com/RepoLab-dev/docs",
+        "provider": "github",
+        "owner": "RepoLab-dev",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-10-14T03:52:06Z"
+      }
+    ]
+  },
+  {
+    "identity": "userdata-cloud",
+    "id": "userdata-cloud",
+    "title": "userdata.cloud",
+    "tagline": "Records that outlive the company that issued them.",
+    "repositories": [
+      {
+        "name": "team-docs",
+        "description": "Member-only market plan for userdata.cloud",
+        "url": "https://github.com/userdata-cloud/team-docs",
+        "provider": "github",
+        "owner": "userdata-cloud",
+        "isPrivate": true,
+        "isFork": false,
+        "pushedAt": "2026-12-01T08:45:46Z"
+      },
+      {
+        "name": "userdata-cloud",
+        "description": "Desktop app, browser extension, SDK, and static site for a personal records vault.",
+        "url": "https://github.com/userdata-cloud/userdata-cloud",
+        "provider": "github",
+        "owner": "userdata-cloud",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:26:51Z"
+      },
+      {
+        "name": "agent-rules",
+        "description": "Org overlay for shared agent-rules (canonical: https://github.com/dev-centr/agent-rules)",
+        "url": "https://github.com/userdata-cloud/agent-rules",
+        "provider": "github",
+        "owner": "userdata-cloud",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-29T20:24:57Z"
+      },
+      {
+        "name": ".github",
+        "description": "Public organization profile for userdata.cloud",
+        "url": "https://github.com/userdata-cloud/.github",
+        "provider": "github",
+        "owner": "userdata-cloud",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-21T06:14:32Z"
+      },
+      {
+        "name": "docs",
+        "description": "Public documentation hub for userdata.cloud",
+        "url": "https://github.com/userdata-cloud/docs",
+        "provider": "github",
+        "owner": "userdata-cloud",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-11-13T23:17:45Z"
       }
     ]
   },
@@ -4158,7 +4708,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
   }
 ];
 
-export const catalogGeneratedAt = "2026-11-17";
+export const catalogGeneratedAt = "2026-12-06";
 
 export function catalogRepoCount(): number {
   return repositoryCatalog.reduce((n, g) => n + g.repositories.length, 0);

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16",
+  "generatedAt": "2026-12-06",
   "profiles": {
     "dev-centr": {
       "kind": "org",
@@ -29,9 +29,29 @@
       "kind": "org",
       "blog": null
     },
-    "openshellorg": {
+    "FreeCLI": {
       "kind": "org",
       "blog": "https://opensh.org"
+    },
+    "connectome-fs": {
+      "kind": "org",
+      "blog": "https://connectome-fs.github.io"
+    },
+    "nonprofit-resources": {
+      "kind": "org",
+      "blog": "https://nonprofit-resources.org"
+    },
+    "PolyglotScan": {
+      "kind": "org",
+      "blog": "https://polyglotscan.com"
+    },
+    "RepoLab-dev": {
+      "kind": "org",
+      "blog": "https://repolab.dev"
+    },
+    "userdata-cloud": {
+      "kind": "org",
+      "blog": "https://userdata.cloud"
     },
     "LinxPhotos": {
       "kind": "org",
