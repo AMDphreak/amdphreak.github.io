@@ -449,13 +449,13 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
       },
       {
         "name": "equivalence-engine-action",
-        "description": "Modular GitHub Action to automate codebase adaptation using the Evolution Engine and custom rulesets.",
+        "description": "Deprecated: merged into dev-centr/equivalence-engine (use dev-centr/equivalence-engine@v1).",
         "url": "https://github.com/dev-centr/equivalence-engine-action",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-15T19:23:44Z"
+        "pushedAt": "2026-12-18T00:00:00Z"
       },
       {
         "name": "equivalence-rules-cli",
@@ -469,7 +469,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
       },
       {
         "name": "equivalence-rules-code",
-        "description": "Standard SDL rulesets for adapting Qt 5.x codebases to Qt 6.x with Evolution Engine",
+        "description": "Standard KDL/SDL rulesets for adapting Qt 5.x codebases to Qt 6.x with Equivalence Engine",
         "url": "https://github.com/dev-centr/equivalence-rules-code",
         "provider": "github",
         "owner": "dev-centr",
@@ -479,7 +479,7 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
       },
       {
         "name": "equivalence-rules-filesystem",
-        "description": "Cross-OS filesystem path equivalency rules (Linux, Windows, macOS, BSD) for the Evolution Engine.",
+        "description": "Cross-OS filesystem path equivalency rules (Linux, Windows, macOS, BSD) for the Equivalence Engine.",
         "url": "https://github.com/dev-centr/equivalence-rules-filesystem",
         "provider": "github",
         "owner": "dev-centr",
@@ -647,14 +647,14 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "pushedAt": "2026-11-15T18:48:37Z"
       },
       {
-        "name": "coordination",
+        "name": "interagent-coordinator",
         "description": "Shared store for the agentic coordination suite",
-        "url": "https://github.com/dev-centr/coordination",
+        "url": "https://github.com/dev-centr/interagent-coordinator",
         "provider": "github",
         "owner": "dev-centr",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-11-13T09:06:51Z"
+        "pushedAt": "2026-12-18T11:25:00Z"
       },
       {
         "name": "plan-stack",
@@ -796,12 +796,12 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
       {
         "name": "d-emoji",
         "description": "Named UTF-8 emoji constants for D UI and docs tooling",
-        "url": "https://github.com/dev-centr/d-emoji",
+        "url": "https://github.com/dlang-supplemental/d-emoji",
         "provider": "github",
-        "owner": "dev-centr",
+        "owner": "dlang-supplemental",
         "isPrivate": false,
         "isFork": false,
-        "pushedAt": "2026-10-06T20:48:32Z"
+        "pushedAt": "2026-12-18T11:25:00Z"
       },
       {
         "name": "dev-centr.github.io",
