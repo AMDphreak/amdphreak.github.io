@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Forensic evidence for AMD Support Ticket #3506079: five verified defects in AMDAutoUpdate.exe v12.0.0.0, RX 6600 XT LiveKernelEvent 0x117 TDR timeline, and Radeon Software registry heap pointer leak.">
+<link rel="canonical" href="https://ryanjohnson.dev/u/amd-forensic-report-2026-12-23/">
+<title>AMD Forensic Report — AMDAutoUpdate.exe v12.0.0.0 Defects &amp; RX 6600 XT TDR (0x117)</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --bg-elev: #111827;
+    --bg-card: #131a26;
+    --bg-code: #0d1320;
+    --border: #243044;
+    --border-strong: #33435e;
+    --text: #e6edf3;
+    --text-muted: #93a4bd;
+    --text-dim: #6f8099;
+    --red: #f85149;
+    --red-bg: rgba(248, 81, 73, 0.12);
+    --amber: #d29922;
+    --amber-bg: rgba(210, 153, 34, 0.12);
+    --green: #3fb950;
+    --green-bg: rgba(63, 185, 80, 0.12);
+    --blue: #58a6ff;
+    --blue-bg: rgba(88, 166, 255, 0.12);
+    --purple: #bc8cff;
+    --purple-bg: rgba(188, 140, 255, 0.12);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f4f6f9;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-code: #f0f3f7;
+    --border: #d8e0ea;
+    --border-strong: #b8c5d6;
+    --text: #141c28;
+    --text-muted: #4b5a70;
+    --text-dim: #6b7b91;
+    --red: #c9332b;
+    --red-bg: rgba(201, 51, 43, 0.09);
+    --amber: #9a6b06;
+    --amber-bg: rgba(154, 107, 6, 0.1);
+    --green: #1a7f37;
+    --green-bg: rgba(26, 127, 55, 0.09);
+    --blue: #0969da;
+    --blue-bg: rgba(9, 105, 218, 0.08);
+    --purple: #6f42c1;
+    --purple-bg: rgba(111, 66, 193, 0.09);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  code {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.12em 0.4em;
+    word-break: break-word;
+  }
+
+  /* Sticky Top Nav */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--red);
+    box-shadow: 0 0 0 3px var(--red-bg);
+  }
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+  }
+  .nav-pills a {
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-pills a:hover {
+    color: var(--text);
+    background: var(--bg-card);
+    border-color: var(--border);
+    text-decoration: none;
+  }
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  button.btn {
+    appearance: none;
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    padding: 5px 11px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  button.btn:hover { background: var(--blue-bg); border-color: var(--blue); }
+  button.btn.copied { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+
+  /* Layout */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-elev) 85%, var(--red-bg)) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    background: var(--red-bg);
+    border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    max-width: 920px;
+    font-size: 15px;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .meta-strip strong { color: var(--text); }
+
+  /* Verdict Cards */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .card.verdict-red { border-top: 3px solid var(--red); }
+  .card.verdict-amber { border-top: 3px solid var(--amber); }
+  .card.verdict-green { border-top: 3px solid var(--green); }
+  .card.verdict-blue { border-top: 3px solid var(--blue); }
+  .card h3 {
+    margin: 8px 0 8px;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  .card p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .b-red { color: var(--red); background: var(--red-bg); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent); }
+  .b-amber { color: var(--amber); background: var(--amber-bg); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); }
+  .b-green { color: var(--green); background: var(--green-bg); border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); }
+  .b-blue { color: var(--blue); background: var(--blue-bg); border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); }
+  .b-purple { color: var(--purple); background: var(--purple-bg); border: 1px solid color-mix(in srgb, var(--purple) 35%, transparent); }
+
+  /* Sections */
+  section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 68px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: -0.015em;
+  }
+  h3.subhead {
+    font-size: 15px;
+    margin: 20px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  /* Callouts */
+  .callout {
+    border-left: 3px solid var(--blue);
+    background: var(--blue-bg);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 13.5px;
+  }
+  .callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+  .callout.danger { border-left-color: var(--red); background: var(--red-bg); }
+  .callout.ok { border-left-color: var(--green); background: var(--green-bg); }
+  .callout strong { display: block; margin-bottom: 3px; color: var(--text); }
+
+  /* Diagrams */
+  .diagram-box {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin: 16px 0 20px;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    text-align: center;
+  }
+  svg.diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 760px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--bg-code);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: color-mix(in srgb, var(--blue-bg) 45%, transparent); }
+  td.mono, th.mono { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+  tr.row-crash { background: color-mix(in srgb, var(--red-bg) 55%, transparent); }
+  tr.row-warn { background: color-mix(in srgb, var(--amber-bg) 45%, transparent); }
+
+  /* Code Blocks */
+  .code-block {
+    position: relative;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin: 12px 0 16px;
+    overflow: hidden;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    background: color-mix(in srgb, var(--bg-card) 80%, var(--bg-code));
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .code-block pre {
+    margin: 0;
+    padding: 13px 14px;
+    overflow-x: auto;
+    line-height: 1.5;
+    color: var(--text);
+    white-space: pre;
+  }
+
+  /* Defect List Cards */
+  .defect-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .defect-card {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 15px 17px;
+  }
+  .defect-card h4 {
+    margin: 6px 0 6px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .defect-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Checklist */
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 8px 12px;
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .step-num {
+    flex: 0 0 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--blue-bg);
+    color: var(--blue);
+    border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 680px) {
+    .hero, section { padding: 18px 16px; }
+    .defect-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .topbar, button.btn { display: none !important; }
+    html, body { background: #fff !important; color: #111 !important; }
+    section, .hero, .card { box-shadow: none !important; break-inside: avoid; border-color: #ccc !important; }
+    .diagram-box { overflow: visible !important; }
+    svg.diagram { min-width: 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span> AMD Forensic Report</div>
+    <nav class="nav-pills" aria-label="Report sections">
+      <a href="#verdict">Summary</a>
+      <a href="#autoupdate">AMDAutoUpdate (5 Bugs)</a>
+      <a href="#ticket-response">Ticket #3506079</a>
+      <a href="#timeline">00:18 Crash</a>
+      <a href="#history">Crash History</a>
+      <a href="#bonus-bugs">Other AMD Bugs</a>
+      <a href="#artifacts">BRT &amp; Dump</a>
+      <a href="#inventory">Hardware &amp; Drivers</a>
+      <a href="#methodology">Evidence Sources</a>
+    </nav>
+    <div class="topbar-actions">
+      <button type="button" class="btn" id="themeBtn" title="Toggle dark/light theme">Light mode</button>
+      <button type="button" class="btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="verdict">
+    <div class="hero-kicker">Forensic Diagnostic Report &bull; Follow-Up to AMD Support Ticket #3506079</div>
+    <h1>AMDAutoUpdate.exe v12.0.0.0 Defects &amp; Radeon RX 6600 XT TDR (<code>0x117</code>) Analysis</h1>
+    <p class="hero-sub">
+      Read-only forensic evidence collected on <code>2026-12-23</code> documenting five reproducible shipping defects in <code>AMDAutoUpdate.exe v12.0.0.0</code>, a point-by-point response to the <code>2026-02-23</code> reply on Ticket <code>#3506079</code>, the millisecond-level timeline of the <code>2026-12-23 00:18</code> GPU timeout crash, AMD Bug Report Tool upload gaps, and six additional AMD software defects observed on this system.
+    </p>
+    <div class="meta-strip">
+      <span><strong>Date:</strong> 2026-12-23 00:28&ndash;00:40 CST</span>
+      <span><strong>Ticket:</strong> #3506079</span>
+      <span><strong>GPU:</strong> AMD Radeon RX 6600 XT (<code>73FF:C1</code>)</span>
+      <span><strong>Driver:</strong> Adrenalin 26.11.2 / <code>32.0.21045.29003</code></span>
+      <span><strong>OS:</strong> Windows 11 Pro 26H2 (Build <code>26300.10075</code>)</span>
+      <span><strong>Uptime:</strong> 19d 6h (since <code>2026-12-03 18:26:28</code>)</span>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE VERDICT CARDS -->
+  <div class="grid-4">
+    <div class="card verdict-red">
+      <span class="badge b-red">5 Proven Shipping Defects</span>
+      <h3><code>AMDAutoUpdate.exe v12.0.0.0</code></h3>
+      <p>
+        Binary, XML config, VBScript, live TLS, and log evidence confirm <strong>five compounding defects</strong>: an active <code>&lt;!--Develpment--&gt;</code> URL, a <code>.NET 4.5</code> TLS 1.0 default failing with <code>0x80090302</code>, a 0-byte <code>VersionInfo.xml</code> triggering 36 consecutive <code>Root element is missing.</code> errors, a <code>WINDOWS_CUI</code> PE subsystem on a WPF app, and a commented-out <code>'Call TaskSchdlrEdit()</code> line causing an indefinite hang.
+      </p>
+    </div>
+
+    <div class="card verdict-red">
+      <span class="badge b-red">Kernel GPU TDR &bull; 0x117</span>
+      <h3><code>LiveKernelEvent 0x117</code> on <code>amdkmdag.sys</code></h3>
+      <p>
+        At <code>2026-12-23 00:18:04</code>, Windows recorded <code>LiveKernelEvent 0x117</code> (<code>VIDEO_TDR_TIMEOUT_DETECTED</code>) and generated <code>WATCHDOG-20261223-0018.dmp</code>. The reset restarted <code>dwm.exe</code>, cycled DisplayPort audio endpoints 42 times, crashed Antigravity's GPU process (exit code <code>34</code>), spawned <code>AMDBugReportForm.exe</code>, and triggered a collateral <code>DevHome.exe</code> crash (<code>0xc0000409</code>).
+      </p>
+    </div>
+
+    <div class="card verdict-amber">
+      <span class="badge b-amber">Subsystem Separation</span>
+      <h3>Low GPU-Branch Visibility Explained</h3>
+      <p>
+        <code>AMDAutoUpdate.exe</code> resides under <code>C:\Program Files\AMD\AutoUpdate\</code> and manages <strong>Ryzen Master</strong>, <strong>AMD Management Console</strong>, <strong>StoreMI 2</strong>, and <strong>RyzenMasterMonitoringSDK</strong> &mdash; it contains <strong>no Radeon GPU driver updater code</strong>. That explains why AMD GPU driver-branch telemetry would not flag it as a display-driver defect.
+      </p>
+    </div>
+
+    <div class="card verdict-blue">
+      <span class="badge b-blue">BRT Upload Gap</span>
+      <h3>Elevated Kernel Dump Missing from Upload</h3>
+      <p>
+        Bug Report archive <code>FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip</code> uploaded to <code>S3.amazonaws.com/sheltdev/</code> and was deleted locally. Per <code>brt_debug_20261223_001814.log</code>, UAC was canceled and <code>Install DIME</code> log access was denied &mdash; so <code>WATCHDOG-20261223-0018.dmp</code> was <strong>not included</strong>. It is preserved locally and available on request via private transfer.
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 1: AMDAUTOUPDATE DEEP DIVE -->
+  <section id="autoupdate">
+    <div class="sec-head">
+      <h2>1. <code>AMDAutoUpdate.exe v12.0.0.0</code> &mdash; Five Verified Shipping Defects</h2>
+      <span class="badge b-red">37 Launches &bull; 36 Failures &bull; Reproducible</span>
+    </div>
+
+    <p>
+      The behavior of <code>AMDAutoUpdate.exe</code> spawning a blank elevated console window and hanging with no output every 15 days is not caused by local file-system corruption, antivirus interference, or an incomplete display driver install. The PE header, .NET metadata, shipped XML config, VBScript scheduler installer, Windows SChannel TLS behavior, and 21 months of application logs document <strong>five separate defects</strong> in the shipped package itself.
+    </p>
+
+    <div class="diagram-box">
+      <svg class="diagram" viewBox="0 0 980 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AMDAutoUpdate.exe 5-bug failure chain diagram">
+        <defs>
+          <marker id="au-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+          </marker>
+        </defs>
+        <rect x="12" y="12" width="956" height="208" rx="10" fill="#0d1320" stroke="#243044"/>
+        <text x="28" y="36" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">AMDAUTOUPDATE.EXE v12.0.0.0 &mdash; DETERMINISTIC 5-BUG FAILURE CHAIN (EVERY 15 DAYS AT 00:00)</text>
+
+        <!-- Box 1 -->
+        <rect x="24" y="56" width="166" height="108" rx="8" fill="#131f33" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="107" y="76" text-anchor="middle" fill="#58a6ff" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700">Task Scheduler Trigger</text>
+        <text x="107" y="96" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="10">\AMDAutoUpdate</text>
+        <text x="107" y="113" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">Every 15 days at 00:00</text>
+        <text x="107" y="129" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.5">InteractiveToken + High</text>
+        <text x="107" y="148" text-anchor="middle" fill="#d29922" font-family="Consolas,monospace" font-size="9.5">No PT1H limit (Bug #5)</text>
+
+        <line x1="190" y1="110" x2="212" y2="110" stroke="#f85149" stroke-width="2" marker-end="url(#au-arr)"/>
+
+        <!-- Box 2 -->
+        <rect x="216" y="56" width="166" height="108" rx="8" fill="#25161a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="299" y="76" text-anchor="middle" fill="#f85149" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700">Bug #4: Wrong PE Type</text>
+        <text x="299" y="96" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="10">Subsystem = 3</text>
+        <text x="299" y="112" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="10">(WINDOWS_CUI)</text>
+        <text x="299" y="130" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">WPF GUI app forces a</text>
+        <text x="299" y="146" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">blank console, 0 stdout</text>
+
+        <line x1="382" y1="110" x2="404" y2="110" stroke="#f85149" stroke-width="2" marker-end="url(#au-arr)"/>
+
+        <!-- Box 3 -->
+        <rect x="408" y="56" width="174" height="108" rx="8" fill="#25161a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="495" y="76" text-anchor="middle" fill="#f85149" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700">Bugs #1 &amp; #2: Config/TLS</text>
+        <text x="495" y="96" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.5">&lt;!--Develpment--&gt; URL active</text>
+        <text x="495" y="113" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.5">.NET 4.5 defaults TLS 1.0</text>
+        <text x="495" y="130" text-anchor="middle" fill="#d29922" font-family="Consolas,monospace" font-size="9.5">SChannel: 0x80090302</text>
+        <text x="495" y="147" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">TLS 1.0/1.1 unsupported</text>
+
+        <line x1="582" y1="110" x2="604" y2="110" stroke="#f85149" stroke-width="2" marker-end="url(#au-arr)"/>
+
+        <!-- Box 4 -->
+        <rect x="608" y="56" width="166" height="108" rx="8" fill="#25161a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="691" y="76" text-anchor="middle" fill="#f85149" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700">Bug #3: 0-Byte XML</text>
+        <text x="691" y="96" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="10">VersionInfo.xml (0 B)</text>
+        <text x="691" y="114" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">Logs 460ms&ndash;1s later:</text>
+        <text x="691" y="131" text-anchor="middle" fill="#f85149" font-family="Consolas,monospace" font-size="9.8">Root element is missing.</text>
+        <text x="691" y="148" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">36x since 2025-03-13</text>
+
+        <line x1="774" y1="110" x2="796" y2="110" stroke="#f85149" stroke-width="2" marker-end="url(#au-arr)"/>
+
+        <!-- Box 5 -->
+        <rect x="800" y="56" width="156" height="108" rx="8" fill="#241f12" stroke="#d29922" stroke-width="1.5"/>
+        <text x="878" y="76" text-anchor="middle" fill="#d29922" font-family="system-ui,Segoe UI,sans-serif" font-size="11" font-weight="700">Bug #5: Zombie Hang</text>
+        <text x="878" y="96" text-anchor="middle" fill="#e6edf3" font-family="system-ui,Segoe UI,sans-serif" font-size="10.5">WPF loop never exits</text>
+        <text x="878" y="113" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.5">'Call TaskSchdlrEdit()</text>
+        <text x="878" y="130" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">Defaults to 72h limit</text>
+        <text x="878" y="148" text-anchor="middle" fill="#f85149" font-family="Consolas,monospace" font-size="9.5">Exit: 0xC000013A</text>
+
+        <!-- Bottom clarification -->
+        <rect x="24" y="178" width="932" height="28" rx="6" fill="#131a26" stroke="#243044"/>
+        <text x="490" y="196" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="11">
+          Scope check: Manages <tspan fill="#e6edf3" font-weight="600">Ryzen Master</tspan>, <tspan fill="#e6edf3" font-weight="600">AMD Management Console</tspan>, and <tspan fill="#e6edf3" font-weight="600">StoreMI 2</tspan> &mdash; contains NO Radeon GPU driver updater code. Next scheduled run: <tspan fill="#d29922" font-family="Consolas,monospace">2027-01-02 00:00:00</tspan>.
+        </text>
+      </svg>
+      <div class="diagram-caption">Figure 1: Verified failure chain in <code>C:\Program Files\AMD\AutoUpdate\AMDAutoUpdate.exe</code>.</div>
+    </div>
+
+    <div class="defect-grid">
+      <div class="defect-card">
+        <span class="badge b-red">Bug #1 &bull; Config</span>
+        <h4>Shipped with Development URL Active</h4>
+        <p><code>C:\Program Files\AMD\AutoUpdate\AMDAutoUpdate.exe.config</code> leaves the misspelled <code>&lt;!--Develpment--&gt;</code> endpoint active (<code>ec1b73b4-bc2a-4ca1-8431-c514730dbd90</code>) and comments out <code>&lt;!--Production--&gt;</code> (<code>837dd3a7-1a61-4649-8725-5ba8f7e6865a</code>).</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-red">Bug #2 &bull; Crypto / TLS</span>
+        <h4>.NET Framework 4.5 Defaults to Dead TLS 1.0</h4>
+        <p>Compiled for <code>v4.5</code> (no <code>SchUseStrongCrypto</code> or <code>SystemDefaultTlsVersions</code> in 64-bit or WOW6432Node registry). Live <code>curl.exe</code> tests confirm <strong>both</strong> <code>www2.ati.com</code> and <code>drivers.amd.com</code> fail TLS 1.0 &amp; 1.1 with <code>SEC_E_UNSUPPORTED_FUNCTION (0x80090302)</code>; TLS 1.2 succeeds (<code>301</code> &rarr; <code>200 OK</code>, 4,160 B).</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-red">Bug #3 &bull; Error Handling</span>
+        <h4>0-Byte <code>VersionInfo.xml</code> &rarr; 36 Failures</h4>
+        <p><code>C:\Program Files\AMD\AutoUpdate\VersionInfo.xml</code> is <strong>0 bytes</strong> (last modified <code>2026-12-18 00:00:02</code>). <code>AMDAutoUpdate.log</code> records <strong>37 launches</strong> and <strong>36 consecutive</strong> <code>Root element is missing.</code> exceptions between <code>2025-03-13</code> and <code>2026-12-18</code> (only <code>2026-07-21</code> lacked the trailing line).</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-red">Bug #4 &bull; Build / Packaging</span>
+        <h4>WPF GUI Compiled as Console App (<code>WINDOWS_CUI</code>)</h4>
+        <p><code>AMDAutoUpdate.exe</code> (<code>12.0.0.0</code>, built <code>2024-07-24</code>, x86 <code>0x014C</code>, valid DigiCert AMD signature) references <code>PresentationFramework</code>, <code>PresentationCore</code>, <code>System.Windows.Forms</code>, and <code>mainwindow.baml</code>, yet has PE Subsystem <strong><code>3</code> (<code>WINDOWS_CUI</code>)</strong> instead of <code>2</code> (<code>WINDOWS_GUI</code>). Paired with <code>InteractiveToken</code> + <code>HighestAvailable</code>, it spawns a blank elevated console window.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-amber">Bug #5 &bull; Scheduler / Lifecycle</span>
+        <h4>Infinite Hang &amp; Commented-Out Timeout</h4>
+        <p>After catching <code>Root element is missing.</code>, the WPF message loop never calls shutdown. Line 70 of <code>AutoUpdateTaskInterval.vbs</code> has <code>'Call TaskSchdlrEdit()</code> commented out &mdash; so <code>ExecutionTimeLimit = &quot;PT1H&quot;</code> is never applied (Windows defaults to 72 hours). Scheduled task <code>LastResult = 3221225786</code> (<code>0xC000013A</code> / <code>STATUS_CONTROL_C_EXIT</code>) reflects manual termination.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-blue">Product Scope Verification</span>
+        <h4>Separate from Radeon Display Driver</h4>
+        <p>Fetching the live Dev <code>versioninfo.xml</code> (4,160 B via TLS 1.2) and inspecting CLR strings shows <code>AMDAutoUpdate.exe</code> only checks <code>RyzenMaster</code> (<code>2.14.2.3341</code>), <code>AMD Management Console</code> (<code>13.0.0.1420</code>), <code>StoreMI 2</code> (<code>2.1.0.218</code>), and <code>RyzenMasterMonitoringSDK</code>. It contains <strong>zero</strong> display driver or GPU update logic.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="code-block">
+        <div class="code-header"><span>C:\Program Files\AMD\AutoUpdate\AMDAutoUpdate.exe.config (lines 1&ndash;12)</span></div>
+        <pre>&lt;configuration&gt;
+  &lt;startup&gt;
+    &lt;supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.5" /&gt;
+  &lt;/startup&gt;
+  &lt;appSettings&gt;
+     &lt;!--Develpment--&gt;
+    &lt;add key="VersionInfo" value="https://www2.ati.com/drivers/patch/ec1b73b4-bc2a-4ca1-8431-c514730dbd90/versioninfo.xml" /&gt; 
+     &lt;!--Production
+    &lt;add key="VersionInfo" value="https://www2.ati.com/drivers/patch/837dd3a7-1a61-4649-8725-5ba8f7e6865a/versioninfo.xml" /&gt; --&gt;</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><span>C:\Program Files\AMD\AutoUpdate\AMDAutoUpdate.log (tail excerpt)</span></div>
+        <pre>11/03/2026 00:00:02:009  [1]   AMD AutoUpdate Launched.
+11/03/2026 00:00:02:461  [1]   Root element is missing.
+11/18/2026 00:00:01:270  [1]   AMD AutoUpdate Launched.
+11/18/2026 00:00:01:643  [1]   Root element is missing.
+12/03/2026 00:00:02:008  [1]   AMD AutoUpdate Launched.
+12/03/2026 00:00:02:439  [1]   Root element is missing.
+12/18/2026 00:00:01:651  [1]   AMD AutoUpdate Launched.
+12/18/2026 00:00:02:113  [1]   Root element is missing.</pre>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span>Live TLS Verification (curl.exe) &mdash; 2026-12-23</span></div>
+      <pre>URL: https://www2.ati.com/drivers/patch/ec1b73b4-bc2a-4ca1-8431-c514730dbd90/versioninfo.xml
+  [--tlsv1.0 --tls-max 1.0] =&gt; curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_UNSUPPORTED_FUNCTION (0x80090302)
+  [--tlsv1.1 --tls-max 1.1] =&gt; curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_UNSUPPORTED_FUNCTION (0x80090302)
+  [--tlsv1.2 --tls-max 1.2] =&gt; HTTP/1.1 301 Moved Permanently -&gt; https://drivers.amd.com/...
+
+URL: https://drivers.amd.com/drivers/patch/ec1b73b4-bc2a-4ca1-8431-c514730dbd90/versioninfo.xml
+  [--tlsv1.0 --tls-max 1.0] =&gt; curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_UNSUPPORTED_FUNCTION (0x80090302)
+  [--tlsv1.1 --tls-max 1.1] =&gt; curl: (35) schannel: next InitializeSecurityContext failed: SEC_E_UNSUPPORTED_FUNCTION (0x80090302)
+  [--tlsv1.2 --tls-max 1.2] =&gt; HTTP/1.1 200 OK | Content-Type: application/xml (4,160 bytes)</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TICKET #3506079 RESPONSE -->
+  <section id="ticket-response">
+    <div class="sec-head">
+      <h2>2. Point-by-Point Response to Ticket <code>#3506079</code> (<code>2026-02-23</code>)</h2>
+      <span class="badge b-blue">Claims Refuted With Disk &amp; Network Evidence</span>
+    </div>
+
+    <p>
+      In the <code>2026-02-23</code> reply on Ticket <code>#3506079</code>, AMD Global Customer Care attributed the <code>AMDAutoUpdate.exe</code> failures and 0-byte <code>VersionInfo.xml</code> to local environment factors. Each hypothesis is evaluated below against direct evidence from the installed AMD package:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>AMD Support Statement (2026-02-23)</th>
+            <th>Verified Forensic Evidence</th>
+            <th>Conclusion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-crash">
+            <td>&ldquo;All AMD RDNA-based graphics cards (RX 5000 through RX 9000 series) use the same driver branch, and we are not observing broad reports of this behavior.&rdquo;</td>
+            <td><code>AMDAutoUpdate.exe v12.0.0.0</code> is <strong>not</strong> part of the Radeon GPU driver updater. Its live XML and CLR strings cover only <code>RyzenMaster</code>, <code>AMD Management Console</code>, <code>StoreMI 2</code>, and <code>RyzenMasterMonitoringSDK</code>. In addition, the process hangs silently with 0 stdout every 15 days at <code>00:00</code> rather than displaying an error dialog, making broad user reporting unlikely.</td>
+            <td><span class="badge b-red">Wrong Subsystem</span></td>
+          </tr>
+          <tr class="row-crash">
+            <td>&ldquo;File system corruption or permission issues&rdquo;</td>
+            <td>The scheduled task <code>\AMDAutoUpdate</code> runs with <code>HighestAvailable</code> privileges and successfully creates/truncates <code>VersionInfo.xml</code> (timestamp updated to <code>2026-12-18 00:00:02</code>) and appends to <code>AMDAutoUpdate.log</code> on every launch. There are no access-denied errors in <code>AMDAutoUpdate.log</code>.</td>
+            <td><span class="badge b-red">Refuted</span></td>
+          </tr>
+          <tr class="row-crash">
+            <td>&ldquo;Security software interfering with file writes or downloads&rdquo;</td>
+            <td>Fetching the exact configured URL with <code>curl.exe --tlsv1.2</code> returns <code>HTTP/1.1 301</code> &rarr; <code>200 OK</code> (4,160 bytes valid XML) immediately on this same machine. Only TLS 1.0 and TLS 1.1 fail with <code>SEC_E_UNSUPPORTED_FUNCTION (0x80090302)</code> &mdash; matching <code>.NET Framework 4.5</code> defaults when <code>SchUseStrongCrypto</code> / <code>SystemDefaultTlsVersions</code> are unset.</td>
+            <td><span class="badge b-red">Refuted</span></td>
+          </tr>
+          <tr class="row-crash">
+            <td>&ldquo;A Windows component or service interrupting the updater process&rdquo;</td>
+            <td><code>AutoUpdateTaskInterval.vbs</code> line 70 literally comments out <code>'Call TaskSchdlrEdit()</code>, so the intended <code>PT1H</code> timeout is never registered. The process itself enters an infinite WPF loop after catching <code>Root element is missing.</code>, and <code>LastResult = 0xC000013A</code> (<code>STATUS_CONTROL_C_EXIT</code>) occurs only when manually terminated.</td>
+            <td><span class="badge b-red">Refuted</span></td>
+          </tr>
+          <tr class="row-warn">
+            <td>&ldquo;A prior incomplete driver installation&rdquo;</td>
+            <td><code>AMDAutoUpdate.exe</code> carries a valid DigiCert AMD signature (built <code>2024-07-24</code>) and ships unmodified with <code>&lt;!--Develpment--&gt;</code> active in <code>AMDAutoUpdate.exe.config</code>, PE Subsystem <code>3</code> (<code>WINDOWS_CUI</code>) on a WPF GUI executable, and <code>'Call TaskSchdlrEdit()</code> commented out in <code>AutoUpdateTaskInterval.vbs</code>. Those are compile-time and packaging defects, not incomplete install artifacts.</td>
+            <td><span class="badge b-amber">Shipping Defect</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Recommended Engineering Fixes</h3>
+    <ol class="checklist">
+      <li><span class="step-num">1</span><div><strong><code>AMDAutoUpdate.exe.config</code>:</strong> Uncomment the <code>&lt;!--Production--&gt;</code> URL, remove the active <code>&lt;!--Develpment--&gt;</code> endpoint, and retarget to <code>.NET Framework 4.8</code> (or explicitly enable TLS 1.2+ / <code>SystemDefaultTlsVersions</code>).</div></li>
+      <li><span class="step-num">2</span><div><strong><code>AMDAutoUpdate.exe</code> build &amp; error path:</strong> Compile with PE Subsystem <code>2</code> (<code>WINDOWS_GUI</code>) rather than <code>3</code> (<code>WINDOWS_CUI</code>), validate HTTP status and non-empty XML before overwriting <code>VersionInfo.xml</code>, and exit cleanly on exception instead of idling in the WPF message loop.</div></li>
+      <li><span class="step-num">3</span><div><strong><code>AutoUpdateTaskInterval.vbs</code>:</strong> Restore the commented-out <code>Call TaskSchdlrEdit()</code> on line 70 so <code>ExecutionTimeLimit = &quot;PT1H&quot;</code> is applied to the scheduled task.</div></li>
+      <li><span class="step-num">4</span><div><strong><code>RadeonSoftware</code> / <code>AMDInstallManager</code>:</strong> Fix the 236-byte uninitialized heap write into <code>HKCU\SOFTWARE\AMD\CN\WizardProfileReleaseVer</code>, correct the registry value name <code>&quot;creating reg key connectedAsics with value: &quot;</code>, and remove/migrate duplicate <code>AMDRyzenMasterDriverV27</code> when <code>V31</code> is installed.</div></li>
+      <li><span class="step-num">5</span><div><strong><code>AMDBugReportForm.exe</code>:</strong> Warn the user clearly when UAC cancellation prevents attaching elevated <code>WATCHDOG-*.dmp</code> kernel dumps and <code>Install DIME</code> logs, instead of silently uploading an incomplete zip to S3 and deleting the local archive.</div></li>
+    </ol>
+  </section>
+
+  <!-- SECTION 3: TIMELINE -->
+  <section id="timeline">
+    <div class="sec-head">
+      <h2>3. Exact Timeline of the <code>2026-12-23 00:18</code> GPU Crash</h2>
+      <span class="badge b-red">LiveKernelEvent 0x117 &bull; VIDEO_TDR_TIMEOUT_DETECTED</span>
+    </div>
+
+    <p>
+      The GPU timeout unfolded over a <strong>27-second cascade</strong> starting approximately 2 seconds before <code>00:18:04.276</code>. Delivering a notification toast in Antigravity (<code>v2.43.0</code>, updated four hours earlier at <code>20:40:26</code>) coincided with hardware-accelerated GPU activity as the RX 6600 XT kernel display engine stopped responding.
+    </p>
+
+    <div class="diagram-box">
+      <svg class="diagram" viewBox="0 0 980 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="24-second GPU TDR crash cascade diagram from 00:18:01 to 00:18:35">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+          </marker>
+          <marker id="arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+          </marker>
+          <marker id="arr-grn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+          </marker>
+        </defs>
+
+        <!-- Background rail -->
+        <rect x="12" y="12" width="956" height="261" rx="10" fill="#0d1320" stroke="#243044"/>
+        <text x="28" y="36" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">GPU TDR CASCADE &mdash; 2026-12-23 00:18:01 TO 00:18:35 CST (MILLISECOND-VERIFIED FROM WINDOWS EVENT LOGS)</text>
+
+        <!-- Timeline axis -->
+        <line x1="40" y1="62" x2="940" y2="62" stroke="#33435e" stroke-width="2"/>
+        <circle cx="95" cy="62" r="5" fill="#58a6ff"/>
+        <circle cx="285" cy="62" r="5" fill="#f85149"/>
+        <circle cx="485" cy="62" r="5" fill="#d29922"/>
+        <circle cx="685" cy="62" r="5" fill="#f85149"/>
+        <circle cx="885" cy="62" r="5" fill="#3fb950"/>
+
+        <text x="95" y="53" text-anchor="middle" fill="#58a6ff" font-family="Consolas,monospace" font-size="11" font-weight="700">00:18:01.066</text>
+        <text x="285" y="53" text-anchor="middle" fill="#f85149" font-family="Consolas,monospace" font-size="11" font-weight="700">00:18:04&ndash;00:18:12</text>
+        <text x="485" y="53" text-anchor="middle" fill="#d29922" font-family="Consolas,monospace" font-size="11" font-weight="700">00:18:14.6</text>
+        <text x="685" y="53" text-anchor="middle" fill="#f85149" font-family="Consolas,monospace" font-size="11" font-weight="700">00:18:16&ndash;00:18:20</text>
+        <text x="885" y="53" text-anchor="middle" fill="#3fb950" font-family="Consolas,monospace" font-size="11" font-weight="700">00:18:22&ndash;00:18:35</text>
+
+        <!-- Stage 1 -->
+        <rect x="24" y="84" width="142" height="106" rx="8" fill="#131f33" stroke="#58a6ff" stroke-width="1.5"/>
+        <text x="95" y="106" text-anchor="middle" fill="#58a6ff" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="700">1. Trigger Context</text>
+        <text x="95" y="126" text-anchor="middle" fill="#e6edf3" font-family="system-ui,Segoe UI,sans-serif" font-size="11">Antigravity v2.43.0</text>
+        <text x="95" y="142" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10.5">Toast ID 3153 delivered</text>
+        <text x="95" y="158" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10.5">GPU hang begins ~00:18:02</text>
+        <text x="95" y="176" text-anchor="middle" fill="#6f8099" font-family="Consolas,monospace" font-size="9.5">2s WDDM TDR window</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="166" y1="137" x2="196" y2="137" stroke="#f85149" stroke-width="2" marker-end="url(#arr-red)"/>
+
+        <!-- Stage 2 -->
+        <rect x="200" y="84" width="170" height="106" rx="8" fill="#25161a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="285" y="106" text-anchor="middle" fill="#f85149" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="700">2. Kernel TDR (0x117)</text>
+        <text x="285" y="126" text-anchor="middle" fill="#e6edf3" font-family="system-ui,Segoe UI,sans-serif" font-size="11">WATCHDOG Live Dump</text>
+        <text x="285" y="142" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.8">00:18:04 Kernel Dump OK</text>
+        <text x="285" y="158" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.8">00:18:09 Mini Dump OK</text>
+        <text x="285" y="174" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.8">00:18:12 Submit 0x117</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="370" y1="137" x2="400" y2="137" stroke="#d29922" stroke-width="2" marker-end="url(#arr-amb)"/>
+
+        <!-- Stage 3 -->
+        <rect x="404" y="84" width="162" height="106" rx="8" fill="#241f12" stroke="#d29922" stroke-width="1.5"/>
+        <text x="485" y="106" text-anchor="middle" fill="#d29922" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="700">3. Crash Defender</text>
+        <text x="485" y="126" text-anchor="middle" fill="#e6edf3" font-family="system-ui,Segoe UI,sans-serif" font-size="11">AMDBugReportTool.exe</text>
+        <text x="485" y="142" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10.5">Extracts AMDBugReportForm</text>
+        <text x="485" y="158" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.5">16x 0x80070005 KnownFolders</text>
+        <text x="485" y="174" text-anchor="middle" fill="#6f8099" font-family="Consolas,monospace" font-size="9.5">PID 566624 -&gt; 2706848</text>
+
+        <!-- Arrow 3->4 -->
+        <line x1="566" y1="137" x2="594" y2="137" stroke="#f85149" stroke-width="2" marker-end="url(#arr-red)"/>
+
+        <!-- Stage 4 -->
+        <rect x="598" y="84" width="174" height="106" rx="8" fill="#25161a" stroke="#f85149" stroke-width="1.5"/>
+        <text x="685" y="106" text-anchor="middle" fill="#f85149" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="700">4. Collateral Fallout</text>
+        <text x="685" y="125" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.8">Antigravity GPU exit 34</text>
+        <text x="685" y="141" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.8">dwm.exe restarted (3386364)</text>
+        <text x="685" y="157" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.8">DevHome.exe 0xc0000409</text>
+        <text x="685" y="173" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">42x DP Audio + Toast #1</text>
+
+        <!-- Arrow 4->5 -->
+        <line x1="772" y1="137" x2="800" y2="137" stroke="#3fb950" stroke-width="2" marker-end="url(#arr-grn)"/>
+
+        <!-- Stage 5 -->
+        <rect x="804" y="84" width="152" height="106" rx="8" fill="#112418" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="880" y="106" text-anchor="middle" fill="#3fb950" font-family="system-ui,Segoe UI,sans-serif" font-size="11.5" font-weight="700">5. Recovery &amp; Log</text>
+        <text x="880" y="125" text-anchor="middle" fill="#e6edf3" font-family="Consolas,monospace" font-size="9.8">RadeonSoftware restart</text>
+        <text x="880" y="141" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.8">00:18:26 RecoveryCount=1</text>
+        <text x="880" y="157" text-anchor="middle" fill="#93a4bd" font-family="Consolas,monospace" font-size="9.8">00:18:27 cncmd watch</text>
+        <text x="880" y="173" text-anchor="middle" fill="#93a4bd" font-family="system-ui,Segoe UI,sans-serif" font-size="10">Toast #2 + BugTool JSON</text>
+
+        <!-- Bottom note bar -->
+        <rect x="24" y="208" width="932" height="46" rx="7" fill="#131a26" stroke="#243044"/>
+        <text x="40" y="228" fill="#58a6ff" font-family="Consolas,monospace" font-size="10.5" font-weight="700">00:24:17&ndash;00:24:18 CST (Bug Report Tool):</text>
+        <text x="325" y="228" fill="#e6edf3" font-family="system-ui,Segoe UI,sans-serif" font-size="11">AMDBugReportForm uploaded zip to S3.amazonaws.com/sheltdev/ &amp; deleted local copy.</text>
+        <text x="40" y="244" fill="#d29922" font-family="system-ui,Segoe UI,sans-serif" font-size="10.5">UAC prompt was canceled &amp; Install DIME log returned UnauthorizedAccessException &mdash; elevated WATCHDOG-20261223-0018.dmp was NOT included in the upload.</text>
+      </svg>
+      <div class="diagram-caption">Figure 2: Verified sequence of kernel, DWM, Electron GPU, audio, and AMD Crash Defender events on 2026-12-23.</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time (CST)</th>
+            <th>Source / Channel</th>
+            <th>Event / PID</th>
+            <th>Observed Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">00:18:01.066</td>
+            <td><code>PushNotification-Platform/Operational</code></td>
+            <td class="mono">ID 3153</td>
+            <td>Toast delivered to <code>electron.app.Antigravity</code> (updated to <code>v2.43.0</code> at <code>2026-12-22 20:40:26</code>).</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:04.276</td>
+            <td><code>Microsoft-Windows-WerKernel/Operational</code></td>
+            <td class="mono">ID 1001</td>
+            <td>Component <code>WATCHDOG</code> granted <strong>Kernel Dump</strong> (<code>STATUS_SUCCESS</code>, <code>ThrottleCheckResult 0x0</code>). Indicates GPU hang began ~<code>00:18:02</code> (2s WDDM TDR timeout).</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:09.947</td>
+            <td><code>Microsoft-Windows-WerKernel/Operational</code></td>
+            <td class="mono">ID 1001</td>
+            <td>Component <code>WATCHDOG</code> granted <strong>Mini Dump</strong> (<code>STATUS_SUCCESS</code>).</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:12.887</td>
+            <td><code>Microsoft-Windows-WerKernel/Operational</code></td>
+            <td class="mono">ID 1002</td>
+            <td>Submitted <code>WATCHDOG-20261223-0018.dmp</code> (<code>LiveKernelEvent P1: 117</code>, OS <code>10_0_26300</code>).</td>
+          </tr>
+          <tr class="row-warn">
+            <td class="mono">00:18:14</td>
+            <td>Process Creation / <code>Known Folders API</code></td>
+            <td class="mono">PID 566624 / 2706848</td>
+            <td>AMD Crash Defender launched <code>C:\WINDOWS\SysWOW64\AMDBugReportTool.exe</code>, which extracted and launched <code>C:\WINDOWS\TEMP\nseE18F.tmp\AMDBugReportForm.exe</code>. 16 <code>0x80070005</code> warnings logged (<code>00:18:14.619&ndash;00:18:19.931</code>) probing <code>C:\WINDOWS\system32\config\systemprofile\AppData\Local</code>.</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:16.197</td>
+            <td><code>Antigravity\logs\main.log</code></td>
+            <td class="mono">exitCode=34</td>
+            <td><code>[warn] [ChildProcess] GPU process gone (service=GPU, reason=crashed, exitCode=34)</code> (Chromium <code>GPU_EXIT_ON_CONTEXT_LOST</code> after DXGI reset). New GPU process spawned (PID <code>3302948</code>).</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:17</td>
+            <td><code>dwm.exe</code></td>
+            <td class="mono">PID 3386364</td>
+            <td>Desktop Window Manager restarted in response to the display adapter reset.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:17.388&ndash;20.557</td>
+            <td><code>Audio/Operational</code> + <code>MedalLog</code></td>
+            <td class="mono">42x ID 65</td>
+            <td>42 <code>MMDevAPI: Audio device state changed</code> events plus rapid Medal WASAPI re-enumerations as the RX 6600 XT DisplayPort HD Audio endpoints cycled off/on during GPU reset.</td>
+          </tr>
+          <tr class="row-crash">
+            <td class="mono">00:18:17.763</td>
+            <td><code>Application Error</code></td>
+            <td class="mono">ID 1000</td>
+            <td><code>DevHome.exe</code> crashed (<code>0xc0000409</code> / <code>BEX64</code>, offset <code>0x000000000028723b</code>, PID <code>0x290B80</code>). Dump saved at <code>%LOCALAPPDATA%\CrashDumps\DevHome.exe.2689920.dmp</code> (4.14 MB).</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:17.828</td>
+            <td><code>PushNotification-Platform/Operational</code></td>
+            <td class="mono">ID 3153</td>
+            <td>Radeon Software (<code>CNEventWindowClass</code>) delivered Toast #1 (tracking ID <code>253826</code>) &mdash; driver timeout notification.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:22</td>
+            <td><code>RadeonSoftware.exe</code></td>
+            <td class="mono">PID 3250748</td>
+            <td>Restarted with argument <code>atlogon</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:26</td>
+            <td><code>HKCU\SOFTWARE\AMD\CN</code></td>
+            <td class="mono">Registry</td>
+            <td><code>LastRecoveryTime = 1798006706</code> (exact Unix epoch for <code>2026-12-23 00:18:26 CST</code>), <code>LastRecoveryCount = 1</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:27</td>
+            <td><code>cncmd.exe</code> / WER <code>Application</code></td>
+            <td class="mono">PID 3342916 / ID 1001</td>
+            <td><code>cncmd.exe watch 3250748</code> launched; WER recorded <code>LiveKernelEvent P1: 117</code> attached to <code>WATCHDOG-20261223-0018.dmp</code>.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:28.332</td>
+            <td><code>PushNotification-Platform/Operational</code></td>
+            <td class="mono">ID 3153</td>
+            <td><code>CNEventWindowClass</code> delivered Toast #2 (tracking ID <code>253827</code>) &mdash; recovery/defaults notice.</td>
+          </tr>
+          <tr>
+            <td class="mono">00:18:35</td>
+            <td><code>RadeonAnalytics_BugTool.JSON</code></td>
+            <td class="mono">22,201 B</td>
+            <td>Snapshot written under <code>%LOCALAPPDATA%\AMD\CN\Analytics\</code>.</td>
+          </tr>
+          <tr class="row-warn">
+            <td class="mono">00:24:17&ndash;18</td>
+            <td><code>brt_debug_20261223_001814.log</code></td>
+            <td class="mono">1,192 B</td>
+            <td>Bug report zip uploaded to <code>S3.amazonaws.com/sheltdev/</code> and removed locally. UAC canceled; <code>Install DIME</code> log denied.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: HISTORY -->
+  <section id="history">
+    <div class="sec-head">
+      <h2>4. Historical GPU Watchdog &amp; AMD User-Mode Driver Crashes</h2>
+      <span class="badge b-amber">20 WATCHDOG Submissions Since Feb 2025</span>
+    </div>
+
+    <p>
+      <code>WerKernel/Operational</code> records <strong>zero</strong> <code>WATCHDOG</code> GPU dumps on <code>2026-12-22</code>. On <code>2026-12-22 03:00:01&ndash;03:00:08</code>, <code>AMDInstallManager.exe -CheckForUpdates</code> detected newer RDNA 1/2 release <strong>Adrenalin <code>26.12.1</code></strong> (<code>25.10.45.35</code>, <code>whql-amd-software-adrenalin-edition-26.12.1-win11-a.exe</code>) and registered scheduled task <code>&quot;AMD Install Manager - Install Updates&quot;</code>.
+    </p>
+
+    <div class="callout warn">
+      <strong>WER 4-hourly <code>ReportQueue</code> re-logging note</strong>
+      Every ~4 hours in the Application log, Windows Error Reporting re-emits <code>ID 1001</code> entries for older un-uploaded dumps remaining in <code>ReportQueue</code>: <code>1b8</code>/<code>1a8</code> (<code>WATCHDOG4400-20260812-0817.dmp</code>), <code>144</code> (<code>USBXHCI-20260624</code> / <code>20260731</code>), and BSODs <code>154</code>/<code>139</code> (<code>060926</code> / <code>060226</code>). Those re-emissions are not new crashes.
+    </div>
+
+    <p>
+      In addition to the <code>2026-10-21 03:17:41</code> <code>dwm.exe</code> crash directly inside AMD's DirectX user-mode driver (<code>amdxx64.dll 32.0.21045.5002</code>, exception <code>0xc0000005</code> at offset <code>0x00000000000a2524</code>, package <code>u0203303.inf_amd64_e5876a26758f154c</code>), <code>WerKernel/Operational</code> records <strong>20 <code>WATCHDOG</code> dump submissions across 14 dates</strong>:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date / Time</th>
+            <th>Component(s)</th>
+            <th>Dump Type / Report ID</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-crash"><td class="mono">2026-12-23 00:18:12</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20261223-0018.dmp</td><td><span class="badge b-red">0x117 OK</span></td></tr>
+          <tr class="row-warn"><td class="mono">2026-10-21 03:17:41</td><td><code>dwm.exe</code> in <code>amdxx64.dll</code></td><td class="mono">APPCRASH 0xc0000005 +0xa2524</td><td><span class="badge b-amber">UMD Crash</span></td></tr>
+          <tr><td class="mono">2026-08-12 08:17:22</td><td><code>WATCHDOG</code> + <code>WATCHDOG4400</code></td><td class="mono">Mini &bull; WATCHDOG*-20260812-0817.dmp</td><td><span class="badge b-blue">0x1a8 / 0x1b8</span></td></tr>
+          <tr><td class="mono">2026-02-18 19:48:53</td><td><code>WATCHDOG4402</code></td><td class="mono">Mini &bull; WATCHDOG4402-20260218-1948.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2026-02-18 19:48:27</td><td><code>WATCHDOG</code> + <code>WATCHDOG4401</code></td><td class="mono">Mini &bull; WATCHDOG*-20260218-1948.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2026-02-18 19:46:46</td><td><code>WATCHDOG</code> + <code>WATCHDOG4400</code></td><td class="mono">Mini &bull; WATCHDOG*-20260218-1946.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-11-25 01:25:57</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20251125-0125.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-11-24 21:02:11</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20251124-2102.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-11-08 15:20:17</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20251108-1520.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-08-29 00:50:58</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20250829-0050.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-06-02 12:14:14</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Kernel/Mini &bull; 20250602-1214.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-05-28 14:15:02</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20250528-1415.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-05-28 14:06:01</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Mini &bull; WATCHDOG-20250528-1406.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-05-18 01:43:03</td><td><code>WATCHDOG</code></td><td class="mono">Mini &bull; WATCHDOG-20250518-0143.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr class="row-warn"><td class="mono">2025-03-22 01:48:11</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Kernel/Mini &bull; 20250322-0148.dmp</td><td><span class="badge b-amber">STATUS_TIMEOUT</span></td></tr>
+          <tr><td class="mono">2025-03-07 14:50:58</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Mini &bull; WATCHDOG-20250307-1450.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-03-07 14:21:44</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Mini &bull; WATCHDOG-20250307-1421.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-03-07 13:13:41</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Mini &bull; WATCHDOG-20250307-1313.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr><td class="mono">2025-02-26 02:13:57</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Mini &bull; WATCHDOG-20250226-0213.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+          <tr class="row-warn"><td class="mono">2025-02-24 02:13:50</td><td><code>WATCHDOG</code> + <code>AMD_REPORT_UM</code></td><td class="mono">Kernel/Mini &bull; 20250224-0213.dmp</td><td><span class="badge b-amber">STATUS_TIMEOUT</span></td></tr>
+          <tr><td class="mono">2025-02-22 23:53:19</td><td><code>WATCHDOG</code> + <code>WATCHDOG4400</code></td><td class="mono">Mini &bull; WATCHDOG-20250222-2353.dmp</td><td><span class="badge b-green">SUCCESS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 5: BONUS BUGS & CONTRIBUTING FACTORS -->
+  <section id="bonus-bugs">
+    <div class="sec-head">
+      <h2>5. Additional AMD Software Defects &amp; GPU Stability Environment</h2>
+      <span class="badge b-purple">6 Additional Defects Found</span>
+    </div>
+
+    <h3 class="subhead">Six additional AMD software defects observed during inspection</h3>
+    <div class="defect-grid">
+      <div class="defect-card">
+        <span class="badge b-red">Memory Safety &bull; High</span>
+        <h4>1. C++ Heap Pointer Leak in Registry</h4>
+        <p><code>HKCU\SOFTWARE\AMD\CN\WizardProfileReleaseVer</code> is a <strong>260-byte <code>REG_SZ</code></strong> containing <code>&quot;25.10.45.29\0&quot;</code> followed by <strong>236 bytes of uninitialized heap memory</strong> &mdash; including <strong>18 pointer slots (14 unique live 64-bit user-mode heap addresses</strong> in <code>0x000001BF&hellip;</code>). Indicates a wrong-length write or missing null-length termination in Radeon Software.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-amber">Code Quality &bull; Medium</span>
+        <h4>2. Debug Log String Used as Registry Value Name</h4>
+        <p>Under <code>HKLM\SOFTWARE\AMD\AMDInstallManager</code>, a registry value is literally named <code>&quot;creating reg key connectedAsics with value: &quot;</code> and set to <code>&quot;73FF:C1-&quot;</code> &mdash; a copy-paste defect leaking a log string into the registry value name.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-amber">Driver Conflict &bull; Medium</span>
+        <h4>3. Duplicate Ryzen Master Kernel Drivers Auto-Starting</h4>
+        <p>Both <code>AMDRyzenMasterDriverV27</code> (<code>2.7.0.0</code>, Nov 2024) and <code>AMDRyzenMasterDriverV31</code> (<code>3.1.0.0</code>, Feb 2026) are registered with <code>Start = 2</code> (Automatic) simultaneously.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-blue">Hygiene &bull; Low</span>
+        <h4>4. Stale Registry Path in <code>EEU</code></h4>
+        <p><code>HKLM\SOFTWARE\AMD\EEU\LastKmdInstallPath</code> still points to removed package <code>amdwin-u0197639.inf_amd64_4183c3dce577a4b8\</code> instead of current <code>u0206089</code>.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-amber">Version Skew &bull; Medium</span>
+        <h4>5. Crash Defender Lag &amp; Known Folders Failures</h4>
+        <p><code>amdfendr.sys</code> / <code>amdfendrmgr.sys</code> (<code>25.10.0.7</code>) and <code>amdfendrsr.exe</code> (<code>24.10.0.1</code>) are dated <code>2026-02-25</code> &mdash; 9 months older than the <code>2026-11-18</code> display driver &mdash; and produced 16 <code>0x80070005</code> Known Folders warnings during TDR recovery.</p>
+      </div>
+      <div class="defect-card">
+        <span class="badge b-red">Telemetry Gap &bull; Medium</span>
+        <h4>6. Bug Report Tool Drops Elevated Logs &amp; Dumps</h4>
+        <p>When UAC was canceled, <code>AMDBugReportForm.exe</code> failed to copy <code>Install DIME 2026_11_23_03.00.03.log</code> (<code>UnauthorizedAccessException</code>), omitted the elevated <code>WATCHDOG-20261223-0018.dmp</code>, and deleted the local zip after uploading to <code>S3.amazonaws.com/sheltdev/</code>.</p>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span>HKCU\SOFTWARE\AMD\CN\WizardProfileReleaseVer &mdash; Raw UTF-16LE QWORD Dump (260 bytes)</span></div>
+      <pre>ASCII head: "25.10.45.29." (bytes 0..23)
+
+QWORDs (18 slots matching 0x000001BF... live heap pointers, 14 unique):
+  [00] 0x0031002E00350032 ("25.1")   [01] 0x00350034002E0030 ("0.45")   [02] 0x000000390032002E (".29\0")
+  [03] 0x4EF8227983300101            [04] 0x000001BF59DB2D58 &lt;- PTR    [05] 0x80001D00AC7501E2
+  [06] 0x000001BF59F4AE50 &lt;- PTR     [07] 0x000001BF59F4AD30 &lt;- PTR    [08] 0x000001BF59F4AE50 &lt;- PTR
+  [09] 0x0000000783300000            [10] 0x000001BF59D36638 &lt;- PTR    [11] 0x80001E00AC4801EF
+  [12] 0x000001BF59F4AD00 &lt;- PTR     [13] 0x000001BF59F4ABE0 &lt;- PTR    [14] 0x000001BF59F4AD00 &lt;- PTR
+  [15] 0x0000000000000000            [16] 0x000001BF59F16288 &lt;- PTR    [17] 0x90001F00AC4B01E8
+  [18] 0x000001BF57577A50 &lt;- PTR     [19] 0x000001BF59F4E150 &lt;- PTR    [20] 0x0000000000008195
+  [21] 0x00000000000005E4            [22] 0x000001BF5A1AEF78 &lt;- PTR    [23] 0x80002000AC4E01F5
+  [24] 0x000001BF59F4AF10 &lt;- PTR     [25] 0x000001BF59F4AF10 &lt;- PTR    [26] 0x000001BF59F4AF10 &lt;- PTR
+  [27] 0x4EF8227983300101            [28] 0x000001BF59DB32F8 &lt;- PTR    [29] 0x80002100AC4101F6
+  [30] 0x000001BF59F4B4E0 &lt;- PTR     [31] 0x000001BF59F4ACA0 &lt;- PTR</pre>
+    </div>
+
+    <h3 class="subhead">Relevant GPU stability &amp; environment factors</h3>
+    <p>
+      For completeness during driver triage, the following runtime conditions were present when the <code>2026-12-23 00:18</code> TDR occurred:
+    </p>
+    <ul>
+      <li><strong>19d 6h uptime + two pending reboots:</strong> Last booted <code>2026-12-03 18:26:28</code>. Both <strong>Windows 11 <code>KB5143899</code></strong> (staged <code>2026-12-15 21:41</code>) and <strong>AMD Chipset <code>8.11.26.148</code></strong> (<code>amdpsp 5.53.0.0</code>, <code>amdi2c 1.2.0.134</code>, installed <code>2026-12-15 15:26&ndash;15:37</code>) are pending reboot.</li>
+      <li><strong>Superseded RDNA 1/2 maintenance branch on Win11 26H2:</strong> Running <code>26.11.2</code> (<code>25.10.45.29</code>) on Build <code>26300</code>; AMD Install Manager detected <strong>Adrenalin <code>26.12.1</code></strong> (<code>25.10.45.35</code> WHQL) on <code>2026-12-22 03:00</code>.</li>
+      <li><strong>Concurrent GPU/AMF workloads:</strong> Three Electron/Chromium apps (<code>Antigravity v2.43.0</code>, <code>Discord</code>, <code>Chrome</code>) plus <strong>Medal.tv</strong> (<code>MedalEncoder.exe</code> with <code>Encoder: GPU</code>, <code>H265</code>, <code>ExperimentalCapture: true</code>, <code>InMemoryBuffer: true</code>, logging <code>[AMF] EncodeCore Error: Av1Config::IsEncodeSupported(): Unknown Hardware!</code>).</li>
+      <li><strong>Hyper-V / WSL GPU-PV virtual GPU activity:</strong> <code>DxgKrnl-Operational</code> logged repeated vGPU creation/open events (IDs <code>446/447/454/455</code>) on <code>2026-12-17&ndash;12-18</code>.</li>
+      <li><strong>Driver &amp; profile flags in <code>RadeonAnalytics_BugTool.JSON</code> / Registry:</strong> <code>EnableUlps = 1</code>, MPO enabled (<code>OverlayTestMode</code> unset), dual mixed-resolution DisplayPort monitors (<code>2560&times;1440</code> + <code>1920&times;1080</code>), <code>HAGS = False</code> (driver reports <code>AlwaysOff</code>), <code>FRTC = On (141 FPS)</code>, <strong><code>GPU Workload = Compute</code></strong>, and <strong><code>FSR 4 = On</code></strong> (an RDNA 4 feature reported <code>On</code> in an RDNA 2 RX 6600 XT profile).</li>
+      <li><strong>Mixed RAM kits (context only):</strong> 64 GB total (<code>2&times;16 GB Patriot 4000 Series</code> + <code>2&times;16 GB G.Skill F4-3600C16-16GVKC</code> running at 3200 MT/s).</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 6: CACHED BRT ARTIFACTS -->
+  <section id="artifacts">
+    <div class="sec-head">
+      <h2>6. AMD Bug Report Tool Submission &amp; Local Dump Status</h2>
+      <span class="badge b-blue">Upload Confirmed &bull; Local Zip Deleted</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>File Path</th>
+            <th>Status</th>
+            <th>Size</th>
+            <th>Timestamp</th>
+            <th>Key Contents / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>C:\Windows\Temp\brt_debug_20261223_001814.log</code></td>
+            <td><span class="badge b-green">Present</span></td>
+            <td class="mono">1,192 B</td>
+            <td class="mono">2026-12-23 00:24:18</td>
+            <td>BRT execution log documenting UAC cancel, DIME access denied, and S3 upload path.</td>
+          </tr>
+          <tr>
+            <td><code>%LOCALAPPDATA%\AMD\CN\Analytics\RadeonAnalytics_BugTool.JSON</code></td>
+            <td><span class="badge b-green">Present</span></td>
+            <td class="mono">22,201 B</td>
+            <td class="mono">2026-12-23 00:18:35</td>
+            <td>Hardware, EDID, display feature, and global profile snapshot generated for BRT.</td>
+          </tr>
+          <tr class="row-warn">
+            <td><code>%LOCALAPPDATA%\Temp\FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip</code></td>
+            <td><span class="badge b-amber">Deleted by BRT</span></td>
+            <td class="mono">&mdash;</td>
+            <td class="mono">2026-12-23 00:24:17</td>
+            <td>Uploaded to <code>S3.amazonaws.com/sheltdev/</code> and automatically removed after upload.</td>
+          </tr>
+          <tr class="row-warn">
+            <td><code>C:\WINDOWS\LiveKernelReports\WATCHDOG\WATCHDOG-20261223-0018.dmp</code></td>
+            <td><span class="badge b-amber">Admin-ACL</span></td>
+            <td class="mono">&mdash;</td>
+            <td class="mono">2026-12-23 00:18:12</td>
+            <td>Kernel TDR dump confirmed created/submitted by <code>WerKernel</code>; not uploaded in BRT zip.</td>
+          </tr>
+          <tr class="row-warn">
+            <td><code>C:\ProgramData\Microsoft\Windows\WER\ReportQueue\Kernel_117_2ab3b2e41969555ceaf98abfe6c47a48f9ba43c_00000000_58b1c113-c91f-4e95-84ff-c7e9d56d9cfc\Report.wer</code></td>
+            <td><span class="badge b-amber">Admin-ACL</span></td>
+            <td class="mono">&mdash;</td>
+            <td class="mono">2026-12-23 00:18:28</td>
+            <td>WER metadata for the <code>0x117</code> LiveKernelEvent.</td>
+          </tr>
+          <tr>
+            <td><code>%LOCALAPPDATA%\CrashDumps\DevHome.exe.2689920.dmp</code></td>
+            <td><span class="badge b-green">Present</span></td>
+            <td class="mono">4,144,971 B</td>
+            <td class="mono">2026-12-23 00:18:24</td>
+            <td>Collateral user-mode crash dump from <code>DevHome.exe</code> (<code>0xc0000409</code>).</td>
+          </tr>
+          <tr>
+            <td><code>C:\Program Files\AMD\AutoUpdate\{AMDAutoUpdate.log, AMDAutoUpdate.exe.config, VersionInfo.xml, AutoUpdateTaskInterval.vbs}</code></td>
+            <td><span class="badge b-green">Present</span></td>
+            <td class="mono">4.2 KB / 1.4 KB / 0 B / 3.1 KB</td>
+            <td class="mono">2024&ndash;2026-12-18</td>
+            <td>Primary evidence for all five <code>AMDAutoUpdate.exe</code> defects.</td>
+          </tr>
+          <tr>
+            <td><code>C:\Program Files\AMD\AMDInstallManager\Logs\*</code> &amp; <code>C:\Program Files\AMD\CIM\Log\Install.log</code></td>
+            <td><span class="badge b-green">Present</span></td>
+            <td class="mono">Multiple</td>
+            <td class="mono">2026-11-23&ndash;12-22</td>
+            <td>Confirms <code>26.11.2</code> install, chipset <code>8.11.26.148</code> install, and <code>26.12.1</code> availability.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Kernel dump availability (<code>WATCHDOG-20261223-0018.dmp</code>)</strong>
+      WER ReportQueue ID <code>Kernel_117_2ab3b2e41969555ceaf98abfe6c47a48f9ba43c_00000000_58b1c113-c91f-4e95-84ff-c7e9d56d9cfc</code> is preserved locally on this machine. Because raw Windows live kernel dumps contain live OS memory pages, <code>WATCHDOG-20261223-0018.dmp</code> is <strong>not</strong> hosted directly on this static page. A private transfer or an elevated WinDbg <code>!analyze -v</code> excerpt is available upon request from AMD Engineering.
+    </div>
+
+    <div class="code-block">
+      <div class="code-header"><span>C:\Windows\Temp\brt_debug_20261223_001814.log [local user profile path redacted]</span></div>
+      <pre>DIME cell posn 1 - 2
+342
+textBoxAffectedApps_Enter
+342
+On app list key down
+System.UnauthorizedAccessException: Access to the path 'C:\Program Files\AMD\CIM\Log\Install DIME 2026_11_23_03.00.03.log' is denied.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.File.InternalCopy(String sourceFileName, String destFileName, Boolean overwrite, Boolean checkHost)
+   at [obfuscated AMDBugReportForm method](String , Boolean )
+Unable to copy C:\Program Files\AMD\CIM\Log\Install DIME 2026_11_23_03.00.03.log
+Failed to obtain UAC: The operation was canceled by the user
+GetUserGeoID returned: 244 | EU match: False
+IsUserInEUCountry: False
+TelemetryLogs copy skipped (not EU/EEA user).
+%LOCALAPPDATA%\Temp\FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip
+File Uploaded. Access "S3.amazonaws.com/sheltdev/%LOCALAPPDATA%\Temp\FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 7: INVENTORY -->
+  <section id="inventory">
+    <div class="sec-head">
+      <h2>7. Hardware &amp; AMD Driver Binary Inventory</h2>
+      <span class="badge b-blue">System Specs &bull; 2026-12-23</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Details / Version</th>
+            <th>Date</th>
+            <th>Path / Identifier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GPU</strong></td><td>AMD Radeon RX 6600 XT (8176 MB GDDR6, PCIe 3.0 x8 active / 4.0)</td><td class="mono">BIOS 2021-05-19</td><td class="mono">1002:73FF (REV C1) / 1458:2336</td></tr>
+          <tr><td><strong>CPU</strong></td><td>AMD Ryzen 7 5700G with Radeon Graphics (8C / 16T, 3800 MHz)</td><td class="mono">&mdash;</td><td class="mono">Family 25 Model 80 Stepping 0</td></tr>
+          <tr><td><strong>Motherboard / BIOS</strong></td><td>ASUS ROG STRIX B550-F GAMING WIFI II &bull; BIOS <code>3636</code></td><td class="mono">&mdash;</td><td class="mono">AMI 5.17 &bull; Chipset 8.11.26.148</td></tr>
+          <tr><td><strong>RAM</strong></td><td>64 GB (mixed: 2&times;16 GB Patriot 4000 + 2&times;16 GB G.Skill 3600 @ 3200 MT/s)</td><td class="mono">&mdash;</td><td class="mono">F4-3600C16-16GVKC / 4000 Series</td></tr>
+          <tr><td><strong>Displays</strong></td><td><code>VG271U</code> (2560&times;1440 DP) + <code>ASUS VP249</code> (1920&times;1080 DP), 8 bpc RGB Full</td><td class="mono">&mdash;</td><td class="mono">Bounding: 4480&times;1440</td></tr>
+          <tr><td><strong>OS / Uptime</strong></td><td>Windows 11 Pro 26H2 (Build <code>10.0.26300.10075</code>) &bull; Uptime <strong>19d 6h</strong></td><td class="mono">Boot 2026-12-03</td><td class="mono">KB5143899 pending reboot</td></tr>
+          <tr><td><code>amdkmdag.sys</code></td><td class="mono">32.0.21045.29003 (102,771,360 B)</td><td class="mono">2026-11-18</td><td class="mono">DriverStore\...\u0206089...\B026794\</td></tr>
+          <tr><td><code>amdxc64.dll</code></td><td class="mono">8.18.10.0500 (82,423,096 B)</td><td class="mono">2026-11-18</td><td class="mono">DriverStore\...\u0206089...\B026794\</td></tr>
+          <tr><td><code>amdxx64.dll</code></td><td class="mono">9.17.11.0082 (50,422,296 B)</td><td class="mono">2026-11-18</td><td class="mono">DriverStore\...\u0206089...\B026794\</td></tr>
+          <tr><td><code>atieclxx.exe</code> / <code>atiesrxx.exe</code></td><td class="mono">6.14.11.1290 (1.07 MB / 667 KB)</td><td class="mono">2026-11-18</td><td class="mono">DriverStore\...\u0206089...\B026794\</td></tr>
+          <tr><td><code>amdfendr.sys</code> / <code>amdfendrmgr.sys</code></td><td class="mono">25.10.0.7 (377 KB / 37 KB)</td><td class="mono">2026-02-25</td><td class="mono">DriverStore\...\amdfendr...\</td></tr>
+          <tr><td><code>amdfendrsr.exe</code></td><td class="mono">24.10.0.1 (637,848 B)</td><td class="mono">2026-02-25</td><td class="mono">DriverStore\...\amdfendr...\</td></tr>
+          <tr><td><code>RadeonSoftware.exe</code></td><td class="mono">10.01.02.2068 / Adrenalin 26.11.2 (36.05 MB)</td><td class="mono">2026-11-12</td><td class="mono">C:\Program Files\AMD\CNext\CNext\</td></tr>
+          <tr><td><code>cncmd.exe</code></td><td class="mono">8.01.01.1501 (143,256 B)</td><td class="mono">2026-11-12</td><td class="mono">C:\Program Files\AMD\CNext\CNext\</td></tr>
+          <tr><td><code>AMDInstallManager.exe</code></td><td class="mono">1.0.0.1 / Prod 26.20.00.00 (62.76 MB)</td><td class="mono">2026-11-12</td><td class="mono">C:\Program Files\AMD\AMDInstallManager\</td></tr>
+          <tr><td><code>AMDAutoUpdate.exe</code></td><td class="mono">12.0.0.0 (671,440 B, x86, WINDOWS_CUI)</td><td class="mono">2024-07-24</td><td class="mono">C:\Program Files\AMD\AutoUpdate\</td></tr>
+          <tr><td><code>AMDRyzenMasterDriver.sys</code> (V27)</td><td class="mono">2.7.0.0 (61,248 B, Start=2 Auto)</td><td class="mono">2024-11-19</td><td class="mono">C:\Program Files\AMD\RyzenMaster\bin\</td></tr>
+          <tr><td><code>AMDRyzenMasterDriver.sys</code> (V31)</td><td class="mono">3.1.0.0 (61,832 B, Start=2 Auto)</td><td class="mono">2026-02-03</td><td class="mono">C:\Program Files\AMD\RyzenMasterMonitoringSDK\bin\</td></tr>
+          <tr><td><code>AMDBugReportTool.exe</code></td><td class="mono">1.7.0.0 / Prod 25.10.45.29 (3.06 MB)</td><td class="mono">2026-11-12</td><td class="mono">C:\Windows\SysWOW64\</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: EVIDENCE SOURCES -->
+  <section id="methodology">
+    <div class="sec-head">
+      <h2>8. Read-Only Evidence Sources</h2>
+      <span class="badge b-blue">No System State Modified</span>
+    </div>
+    <ul>
+      <li><strong>Windows Event Logs:</strong> <code>Application</code>, <code>System</code>, <code>Microsoft-Windows-WerKernel/Operational</code>, <code>DxgKrnl-Operational</code>, <code>Audio/Operational</code>, <code>PushNotification-Platform/Operational</code>, <code>Kernel-PnP/*</code>, <code>Known Folders API Service</code>, and <code>Setup</code>.</li>
+      <li><strong>AMD Updater, Installer &amp; Bug Report Artifacts:</strong> <code>C:\Program Files\AMD\AutoUpdate\*</code> (<code>AMDAutoUpdate.exe</code>, <code>AMDAutoUpdate.exe.config</code>, <code>AMDAutoUpdate.log</code>, <code>VersionInfo.xml</code>, <code>AutoUpdateTaskInterval.vbs</code>), <code>C:\Program Files\AMD\AMDInstallManager\Logs\*</code>, <code>C:\Program Files\AMD\CIM\Log\Install.log</code>, <code>C:\Windows\Temp\brt_debug_20261223_001814.log</code>, and <code>%LOCALAPPDATA%\AMD\CN\Analytics\RadeonAnalytics_BugTool.JSON</code>.</li>
+      <li><strong>Binary, Registry &amp; Network Inspection:</strong> PE header / subsystem parsing and CLR metadata/string inspection of <code>AMDAutoUpdate.exe</code>, raw binary registry inspection under <code>HKLM\SOFTWARE\AMD\*</code> and <code>HKCU\SOFTWARE\AMD\*</code>, <code>pnputil</code> driver enumeration, application crash logs (<code>Antigravity\logs\main.log</code>, <code>MedalLog20261221.txt</code>), and live TLS 1.0/1.1/1.2 probes via <code>curl.exe</code>.</li>
+      <li><strong>Scope note:</strong> All findings were gathered strictly read-only. No drivers, services, scheduled tasks, or registry keys were altered during collection.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Forensic report published 2026-12-23 &bull; Prepared by Ryan Johnson &bull; Self-contained HTML (no external CDNs, fonts, or trackers)
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('amd_report_theme');
+    if (saved === 'light' || saved === 'dark') {
+      html.setAttribute('data-theme', saved);
+      themeBtn.textContent = saved === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+    themeBtn.addEventListener('click', function () {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('amd_report_theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        const text = target.textContent;
+        const done = function () {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text, done);
+          });
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+    });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  })();
+</script>
+</body>
+</html>
