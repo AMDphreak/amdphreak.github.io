@@ -548,7 +548,7 @@
       <span class="badge b-blue">BRT Upload Gap</span>
       <h3>Elevated Kernel Dump Missing from Upload</h3>
       <p>
-        Bug Report archive <code>FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip</code> uploaded to <code>S3.amazonaws.com/sheltdev/</code> and was deleted locally. Per <code>brt_debug_20261223_001814.log</code>, UAC was canceled and <code>Install DIME</code> log access was denied &mdash; so <code>WATCHDOG-20261223-0018.dmp</code> was <strong>not included</strong>. It is preserved locally and available on request via private transfer.
+        Bug Report archive <code>FEAF5D23-D1C9-484E-A2A5-809EDBA37222_20261223T62417_26.11.2.zip</code> uploaded to <code>S3.amazonaws.com/sheltdev/</code> and was deleted locally. Per <code>brt_debug_20261223_001814.log</code>, UAC was canceled and <code>Install DIME</code> log access was denied &mdash; so <code>WATCHDOG-20261223-0018.dmp</code> was <strong>not included</strong>. The 0.65 MB mini dump is attached directly to the Ticket <code>#3506079</code> follow-up email as <code>WATCHDOG-20261223-0018.zip</code> (0.16 MB).
       </p>
     </div>
   </div>
@@ -1157,9 +1157,9 @@ QWORDs (18 slots matching 0x000001BF... live heap pointers, 14 unique):
           <tr class="row-warn">
             <td><code>C:\WINDOWS\LiveKernelReports\WATCHDOG\WATCHDOG-20261223-0018.dmp</code></td>
             <td><span class="badge b-amber">Admin-ACL</span></td>
-            <td class="mono">&mdash;</td>
+            <td class="mono">0.65 MB (0.16 MB zip)</td>
             <td class="mono">2026-12-23 00:18:12</td>
-            <td>Kernel TDR dump confirmed created/submitted by <code>WerKernel</code>; not uploaded in BRT zip.</td>
+            <td>Kernel TDR mini dump confirmed created/submitted by <code>WerKernel</code>; omitted from BRT zip, attached directly to the Ticket <code>#3506079</code> email as <code>WATCHDOG-20261223-0018.zip</code>.</td>
           </tr>
           <tr class="row-warn">
             <td><code>C:\ProgramData\Microsoft\Windows\WER\ReportQueue\Kernel_117_2ab3b2e41969555ceaf98abfe6c47a48f9ba43c_00000000_58b1c113-c91f-4e95-84ff-c7e9d56d9cfc\Report.wer</code></td>
@@ -1195,7 +1195,7 @@ QWORDs (18 slots matching 0x000001BF... live heap pointers, 14 unique):
 
     <div class="callout">
       <strong>Kernel dump availability (<code>WATCHDOG-20261223-0018.dmp</code>)</strong>
-      WER ReportQueue ID <code>Kernel_117_2ab3b2e41969555ceaf98abfe6c47a48f9ba43c_00000000_58b1c113-c91f-4e95-84ff-c7e9d56d9cfc</code> is preserved locally on this machine. Because raw Windows live kernel dumps contain live OS memory pages, <code>WATCHDOG-20261223-0018.dmp</code> is <strong>not</strong> hosted directly on this static page. A private transfer or an elevated WinDbg <code>!analyze -v</code> excerpt is available upon request from AMD Engineering.
+      WER ReportQueue ID <code>Kernel_117_2ab3b2e41969555ceaf98abfe6c47a48f9ba43c_00000000_58b1c113-c91f-4e95-84ff-c7e9d56d9cfc</code> is preserved locally (<code>WATCHDOG-20261223-0018.dmp</code>, 0.65 MB mini live dump). Because raw Windows kernel dumps contain live OS memory pages, it is <strong>not</strong> hosted on this static page; instead, it is attached directly to the Ticket <code>#3506079</code> follow-up email as <code>WATCHDOG-20261223-0018.zip</code> (0.16 MB). An elevated WinDbg <code>!analyze -v</code> excerpt can also be provided upon request.
     </div>
 
     <div class="code-block">
