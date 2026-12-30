@@ -31,6 +31,16 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
     "tagline": "Developer environment configuration, tooling, and documentation.",
     "repositories": [
       {
+        "name": "git-gud",
+        "description": "Git-GUD (Git Guided Usage Document) — sensible Git reference in plain words, common commands first.",
+        "url": "https://github.com/dev-centr/git-gud",
+        "provider": "github",
+        "owner": "dev-centr",
+        "isPrivate": false,
+        "isFork": false,
+        "pushedAt": "2026-12-30T08:30:00Z"
+      },
+      {
         "name": "docs",
         "description": "Dev-Centr documentation hub. Antora site aggregating dev-centr projects.",
         "url": "https://github.com/dev-centr/docs",
@@ -2655,15 +2665,6 @@ export const repositoryCatalog: CatalogProjectGroup[] = [
         "isPrivate": false,
         "isFork": false,
         "pushedAt": "2026-11-13T23:08:54Z"
-      },
-      {
-        "name": "git-gud.info",
-        "url": "https://github.com/AMDphreak/git-gud.info",
-        "provider": "github",
-        "owner": "AMDphreak",
-        "isPrivate": false,
-        "isFork": false,
-        "pushedAt": "2026-11-13T22:39:44Z"
       },
       {
         "name": "context7",
